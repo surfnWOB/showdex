@@ -64,6 +64,18 @@ describe('guessLikelyUsage()', () => {
       .toBe(wellspring);
   });
 
+  it('goes by what it transformed into, which is always sorted first', () => {
+    const ditto = createUsage('Ditto', 0.0143, ['Choice Scarf'], ['Transform']);
+    const garchomp = createUsage('Garchomp', 0.0308, ['Rocky Helmet'], ['Earthquake']);
+    const garchompMega = createUsage('Garchomp-Mega-Z', 0.05, ['Garchompite Z'], ['Earthquake']);
+
+    expect(guessLikelyUsage([garchomp, garchompMega, ditto], {
+      speciesForme: 'Ditto',
+      transformedForme: 'Garchomp',
+      revealedMoves: [],
+    })).toBe(garchomp);
+  });
+
   it('handles having nothing to guess from', () => {
     expect(guessLikelyUsage([base], { speciesForme: 'Charizard', revealedMoves: [] })).toBe(base);
     expect(guessLikelyUsage([], { speciesForme: 'Charizard', revealedMoves: [] })).toBeUndefined();

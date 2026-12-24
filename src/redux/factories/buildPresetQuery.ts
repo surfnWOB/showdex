@@ -186,6 +186,7 @@ export const buildPresetQuery = <
 
     try {
       // fetch the presets
+      // surfnWOB (keep-ours on upstream merges): our own usage stats have a bundled copy to fall back to
       let response = await fetchPresets(url).catch((error) => {
         if (isForkUsage(path, endpoint)) {
           return null;

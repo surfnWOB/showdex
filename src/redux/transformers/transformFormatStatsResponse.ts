@@ -104,7 +104,8 @@ export const transformFormatStatsResponse = (
     preset.nature = preset.spreads[0]?.nature;
     preset.evs = { ...preset.spreads[0]?.evs };
 
-    // read from the 'Last-Modified' header, if any (or the response itself for the ForkUsageFormats)
+    // read from the 'Last-Modified' header, if any
+    // surfnWOB (keep-ours on upstream merges): or the response itself for the ForkUsageFormats
     const updated = response.updated || meta?.resHeaders?.['last-modified'];
 
     if (updated) {

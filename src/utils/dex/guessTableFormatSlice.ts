@@ -64,6 +64,7 @@ const KnownFormatSlices: [
   [/gen3megas(?:ou)?$/, 'OU'],
   // The sole [Gen 4] Megas format is OU-based but has no 'ou' substring.
   [/^gen4megas$/, 'OU'],
+  // surfnWOB (keep-ours on upstream merges)
   [/championsnationaldex$/, 'OU'],
   [/championsnatdexdraft$/, 'AG', 'Uber'],
   [/ubers?(?:uu)?|nationaldexdoubles/, 'Uber'],

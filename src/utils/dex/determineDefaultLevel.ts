@@ -44,7 +44,7 @@ export const determineDefaultLevel = (
     return env.int('calcdex-pokemon-default-vgc-level');
   }
 
-  // unlike most other Champions formats, the Champions NatDex ladder isn't adjusted to 50 (its draft format is, though)
+  // surfnWOB (keep-ours on upstream merges): unlike most other Champions formats, the Champions NatDex ladder isn't adjusted to 50 (its draft format is, though)
   if (formatBase.includes('champions') && (!detectChampionsNatDexFormat(format) || formatBase.includes('draft'))) {
     return env.int('calcdex-pokemon-default-vgc-level'); // 50
   }

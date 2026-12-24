@@ -19,7 +19,12 @@ import {
 } from '@showdex/utils/calc';
 import { formatId, nonEmptyObject } from '@showdex/utils/core';
 import { logger, runtimer } from '@showdex/utils/debug';
-import { determineTerrain, determineWeather, getGenlessFormat } from '@showdex/utils/dex';
+import {
+  detectChampionsNatDexFormat,
+  determineTerrain,
+  determineWeather,
+  getGenlessFormat,
+} from '@showdex/utils/dex';
 import {
   type CalcdexBattlePresetsHookValue,
   applyPreset,
@@ -176,7 +181,11 @@ export const useCalcdexPresets = (
         }
 
         let preset: CalcdexPokemonPreset;
-        let usage = randoms ? pokemonUsages[0] : guessLikelyUsage(pokemonUsages, pokemon);
+
+        // surfnWOB (keep-ours on upstream merges): only Champions NatDex guesses between Mega & non-Mega usage
+        let usage = detectChampionsNatDexFormat(state.format)
+          ? guessLikelyUsage(pokemonUsages, pokemon)
+          : pokemonUsages[0];
 
         if (pokemon.source === 'server' && nonEmptyObject(pokemon.serverStats)) {
           // was gunna use this elsewhere, so I separated it from the map() below, but never ended up needing it lol

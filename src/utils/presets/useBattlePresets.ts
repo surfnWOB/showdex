@@ -202,7 +202,7 @@ export const useBattlePresets = (
   // from bakedex usage bundles instead -- so don't even try (it'd just 404)
   const champions = !randoms && !!genlessFormat?.includes('champions');
 
-  // ...except for Champions NatDex, which borrows the sets of the other Gen 9 formats & has usage stats in our fork
+  // surfnWOB (keep-ours on upstream merges): ...except for Champions NatDex, which borrows the sets of the other Gen 9 formats & has usage stats in our fork
   const championsNatDex = detectChampionsNatDexFormat(format);
 
   const teambuilderPresets = React.useMemo(() => (
@@ -289,7 +289,7 @@ export const useBattlePresets = (
     skip: shouldSkipRandomsStats,
   });
 
-  // separate from presets[] below so that this only runs again when the sets themselves change
+  // surfnWOB (keep-ours on upstream merges): separate from presets[] below so that this only runs again when the sets themselves change
   const adaptedPresets = React.useMemo(() => (championsNatDex ? adaptPresetsForChampionsNatDex([
     ...((!shouldSkipFormats && formatPresets) || []),
     ...(bundledPresets || []).filter((p) => p?.source === 'bundle' && !presetFormatMatches(genlessFormat, p)),
@@ -317,7 +317,7 @@ export const useBattlePresets = (
       ...(bundledPresets || []).filter((p) => presetFormatMatches(genlessFormat, p)),
       // shouldSkip{Formats,FormatStats} only skips the FETCH — the RTK query hooks still return cached
       // gen-wide data (e.g. gen9ou presets/usage cached by another Calcdex instance). A Champions Honkdex
-      // skips both (the pkmn APIs don't publish champs), so it must also IGNORE that cached data here, else
+      // (besides NatDex) skips both (the pkmn APIs don't publish champs), so it must also IGNORE that cached data here, else
       // cross-format mons (e.g. Great Tusk's gen9ou sets/usage) leak into the pool. Non-skipped formats are
       // unaffected (shouldSkip* is false -> the sources flow through exactly as before).
       ...(adaptedPresets || (!shouldSkipFormats && formatPresets) || []),

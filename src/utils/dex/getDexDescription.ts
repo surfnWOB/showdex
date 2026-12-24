@@ -15,7 +15,7 @@ const l = logger('@showdex/utils/dex/getDexDescription()');
  * * Optionally specify the `lang` (e.g., `'en'`) when the description will be parsed rather than displayed,
  *   otherwise defaults to the user's Showdown language.
  *
- * @since 1.4.3
+ * @since 1.4.2
  */
 export const getDexDescription = (
   dex: Showdown.ModdedDex,

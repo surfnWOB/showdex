@@ -14,8 +14,13 @@ import { flattenAlts } from './flattenAlts';
  */
 export const guessLikelyUsage = (
   usages: CalcdexPokemonPreset[],
-  pokemon: Pick<CalcdexPokemon, 'speciesForme' | 'revealedMoves'> & Partial<Pick<CalcdexPokemon, 'item' | 'prevItem'>>,
+  pokemon: Pick<CalcdexPokemon, 'speciesForme' | 'revealedMoves'> & Partial<Pick<CalcdexPokemon, 'item' | 'prevItem' | 'transformedForme'>>,
 ): CalcdexPokemonPreset => {
+  // note: selectPokemonPresets() puts the transformedForme's first (& a transformed Pokemon can't Mega Evolve)
+  if (pokemon?.transformedForme) {
+    return usages?.[0];
+  }
+
   const own = usages?.find((u) => u.speciesForme === pokemon?.speciesForme) || usages?.[0];
 
   if (!own || hasMegaForme(pokemon?.speciesForme)) {

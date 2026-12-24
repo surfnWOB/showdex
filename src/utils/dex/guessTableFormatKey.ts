@@ -63,7 +63,7 @@ export const guessTableFormatKey = (
     return null;
   }
 
-  // Champions NatDex has its own table since most of its Pokemon, moves & items are illegal in the 'champions' one
+  // surfnWOB (keep-ours on upstream merges): Champions NatDex has its own table since most of its Pokemon, moves & items are illegal in the 'champions' one
   if (detectChampionsNatDexFormat(format)) {
     const key = 'natdexchampions' as Showdown.BattleTeambuilderTableFormat;
 
