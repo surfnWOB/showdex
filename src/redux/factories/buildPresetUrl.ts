@@ -1,3 +1,4 @@
+import { ForkUsageBaseUrl, ForkUsageFormats } from '@showdex/consts/dex/usage';
 import { env } from '@showdex/utils/core/getEnv';
 
 /**
@@ -14,13 +15,27 @@ const LocalRandomsFormats = new Set([
 ]);
 
 /**
+ * Whether the preset file is one of our fork's usage stats.
+ *
+ * @since 1.4.2
+ */
+export const isForkUsage = (
+  path: string,
+  endpoint: string,
+): boolean => path === env('pkmn-presets-format-stats-path') && ForkUsageFormats.includes(endpoint);
+
+/**
  * Builds the final pkmn preset URL, using the current client origin for
- * fork-owned Random Battle data.
+ * fork-owned Random Battle data & our fork's repo for its usage stats.
  */
 export const buildPresetUrl = (
   path: string,
   endpoint: string,
 ): string => {
+  if (isForkUsage(path, endpoint)) {
+    return `${ForkUsageBaseUrl}/${endpoint}${env('pkmn-presets-endpoint-suffix')}`;
+  }
+
   const normalizedPath = `${path}/${endpoint}`.replace(/\/{2,}/g, '/');
   const localRandoms = path.startsWith('/randbats/data')
     && LocalRandomsFormats.has(endpoint);

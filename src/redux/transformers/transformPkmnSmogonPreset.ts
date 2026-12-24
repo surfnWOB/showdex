@@ -4,7 +4,7 @@ import { type CalcdexPokemonPreset, type CalcdexPokemonPresetSource, type Calcde
 import { calcPresetCalcdexId, populateStatsTable } from '@showdex/utils/calc';
 import { nonEmptyObject } from '@showdex/utils/core';
 // import { logger } from '@showdex/utils/debug';
-import { getDexForFormat, getGenlessFormat } from '@showdex/utils/dex';
+import { getDexForFormat, getGenlessFormat, getMegaForme } from '@showdex/utils/dex';
 
 // const l = logger('@showdex/redux/transformers/transformPkmnSmogonPreset()');
 
@@ -100,7 +100,7 @@ export const transformPkmnSmogonPreset = (
 
   if (output.item) {
     // e.g., output.item = 'Charizardite X' -> megaForme = 'Charizard-Mega-X'
-    const megaForme = dex.items.get(output.item)?.megaStone;
+    const megaForme = getMegaForme(gen, output.item, output.speciesForme);
 
     if (megaForme && output.speciesForme !== megaForme) {
       output.speciesForme = megaForme;

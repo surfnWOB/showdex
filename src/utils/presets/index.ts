@@ -1,3 +1,4 @@
+export * from './adaptPresetsForChampionsNatDex';
 export * from './appliedPreset';
 export * from './applyPreset';
 export * from './detectCompletePreset';
@@ -9,6 +10,7 @@ export * from './flattenAlts';
 export * from './getPresetFormes';
 export * from './getTeambuilderPresets';
 export * from './getTeamSheetPresets';
+export * from './guessLikelyUsage';
 export * from './guessMatchingPresets';
 export * from './guessTeambuilderPreset';
 export * from './importMultiPokePastes';

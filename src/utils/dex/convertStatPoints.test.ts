@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evToStatPoint, statPointToEv } from './convertStatPoints';
+import { evsToStatPoints, evToStatPoint, statPointToEv } from './convertStatPoints';
 
 describe('evToStatPoint()', () => {
   it('maps clean EVs to integer points (1st pt = 4 EVs, rest = 8)', () => {
@@ -33,5 +33,18 @@ describe('statPointToEv()', () => {
 
   it('inverts fractional points', () => {
     expect(statPointToEv(10.5)).toBe(80);
+  });
+});
+
+describe('evsToStatPoints()', () => {
+  it('converts a whole spread', () => {
+    expect(evsToStatPoints({ hp: 248, def: 252, spd: 8 })).toEqual({ hp: 32, def: 32, spd: 2 });
+  });
+
+  it('never spends more than the 66 points a Pokemon has', () => {
+    // each 100 EVs = exactly 13 points & 8 EVs = 1.5 points, so rounding that last one up to 2 would make it 67
+    expect(evsToStatPoints({ hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 8 })).toEqual({
+      hp: 13, atk: 13, def: 13, spa: 13, spd: 13, spe: 1,
+    });
   });
 });

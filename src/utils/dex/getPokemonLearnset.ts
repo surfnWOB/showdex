@@ -37,10 +37,9 @@ export const getPokemonLearnset = (
   // note: not all formats (like metronome) include learnsets, hence the conditional spreading below
   const formatKey = guessTableFormatKey(format);
 
-  const learnsets = {
-    ...BattleTeambuilderTable.learnsets,
-    ...(!!formatKey && BattleTeambuilderTable[formatKey]?.learnsets),
-  };
+  // note: not merging these into a single object since there are over a thousand learnsets in each
+  const formatLearnsets = (!!formatKey && BattleTeambuilderTable[formatKey]?.learnsets) || {};
+  const findLearnset = (id: string) => formatLearnsets[id] || BattleTeambuilderTable.learnsets[id];
 
   // find all the species (including previous evolutions) to lookup learnsets for
   // (e.g., Weavile's prevo is Sneasel, which includes moves that don't exist in Weavile's learnset like Icicle Crash)
@@ -77,12 +76,12 @@ export const getPokemonLearnset = (
         : changesFromDex
     ) || null;
 
-    // only push to speciesIdLookups if the formatted id exists in learnsets
-    if (id in learnsets) {
+    // only push to speciesIdLookups if the formatted id has a learnset
+    if (findLearnset(id)) {
       speciesIdLookups.push(id);
-    } else if (battleOnly && battleOnly !== baseSpecies && formatId(battleOnly) in learnsets) {
+    } else if (battleOnly && battleOnly !== baseSpecies && findLearnset(formatId(battleOnly))) {
       speciesIdLookups.push(formatId(battleOnly));
-    } else if (formatId(baseSpecies) in learnsets) {
+    } else if (findLearnset(formatId(baseSpecies))) {
       speciesIdLookups.push(formatId(baseSpecies));
     }
 
@@ -108,21 +107,13 @@ export const getPokemonLearnset = (
 
   const learnset: MoveName[] = Array.from(
     new Set(
-      speciesIdLookups.flatMap((speciesId) => {
-        const learnsetKey = speciesId in learnsets
-          ? speciesId // should always be this case, but checking again just in case
-          : Object.keys(learnsets).find((k) => speciesId.includes(k));
-
-        if (!learnsetKey) {
-          return [];
-        }
-
+      speciesIdLookups.flatMap((speciesId) => (
         // e.g., { attract: '45678pqg', auroraveil: '8g', ... }
-        return Object.entries(learnsets[learnsetKey])
+        Object.entries(findLearnset(speciesId))
           .filter(([, gens]) => ignoreGen || gens.includes(String(gen)))
           .map(([id]) => dex.moves.get(id)?.name as MoveName)
-          .filter(Boolean);
-      }),
+          .filter(Boolean)
+      )),
     ),
   ).sort();
 

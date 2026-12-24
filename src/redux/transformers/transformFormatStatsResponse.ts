@@ -104,9 +104,11 @@ export const transformFormatStatsResponse = (
     preset.nature = preset.spreads[0]?.nature;
     preset.evs = { ...preset.spreads[0]?.evs };
 
-    // read from the 'Last-Modified' header, if any
-    if (meta?.resHeaders?.['last-modified']) {
-      preset.updated = new Date(meta.resHeaders['last-modified']).valueOf() || null;
+    // read from the 'Last-Modified' header, if any (or the response itself for the ForkUsageFormats)
+    const updated = response.updated || meta?.resHeaders?.['last-modified'];
+
+    if (updated) {
+      preset.updated = new Date(updated).valueOf() || null;
     }
 
     preset.calcdexId = calcPresetCalcdexId(preset);

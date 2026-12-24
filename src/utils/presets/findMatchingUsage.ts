@@ -7,6 +7,7 @@ import { flattenAlts } from './flattenAlts';
  *
  * * Returns the first usage if the `pokemon` has no `altMoves[]` / `moves[]` or there was only 1 usage preset provided.
  *   - Otherwise, the matched usage preset must have all the moves present in the `pokemon`'s `altMoves[]` (or if none, `moves[]`).
+ * * If what's applied is one of the `usages[]` to begin with, then that's the match.
  * * Assumes that the provided `usages[]` are already pre-selected for this `pokemon`.
  *   - If not, make sure you use `selectPokemonPresets()` first w/ the `config.source` set to `'usage'`.
  * * Returns `null` if no matching usage preset was found.
@@ -15,7 +16,7 @@ import { flattenAlts } from './flattenAlts';
  */
 export const findMatchingUsage = (
   usages: CalcdexPokemonPreset[],
-  pokemon: Pick<CalcdexPokemon, 'altMoves' | 'moves' | 'speciesForme'>,
+  pokemon: Pick<CalcdexPokemon, 'altMoves' | 'moves' | 'speciesForme'> & Partial<Pick<CalcdexPokemon, 'calcdexId' | 'presetId'>>,
 ): CalcdexPokemonPreset => {
   if (!usages?.length || !pokemon?.speciesForme) {
     return null;
@@ -23,6 +24,13 @@ export const findMatchingUsage = (
 
   if (usages.length === 1) {
     return usages[0];
+  }
+
+  // note: `pokemon` could be a preset too, which goes by its own calcdexId
+  const applied = usages.find((usage) => !!usage?.calcdexId && [pokemon.presetId, pokemon.calcdexId].includes(usage.calcdexId));
+
+  if (applied) {
+    return applied;
   }
 
   const moves = replaceBehemothMoves(

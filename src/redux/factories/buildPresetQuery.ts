@@ -1,10 +1,15 @@
 import { HttpMethod } from '@showdex/consts/core';
 import { type PkmnApiSmogonPresetRequest } from '@showdex/interfaces/api';
 import { type CalcdexPokemonPreset, type CalcdexPokemonPresetSource } from '@showdex/interfaces/calc';
-import { env, nonEmptyObject, runtimeFetch } from '@showdex/utils/core';
+import {
+  env,
+  getResourceUrl,
+  nonEmptyObject,
+  runtimeFetch,
+} from '@showdex/utils/core';
 import { logger, runtimer } from '@showdex/utils/debug';
 import { readPresetsDb, writePresetsDb } from '@showdex/utils/storage';
-import { buildPresetUrl } from './buildPresetUrl';
+import { buildPresetUrl, isForkUsage } from './buildPresetUrl';
 // import { cachePresets } from '@showdex/utils/presets/cachePresets'; /** @todo fix circular dependency import */
 // import { getCachedPresets } from '@showdex/utils/presets/getCachedPresets'; /** @todo fix circular dependency import */
 
@@ -172,13 +177,32 @@ export const buildPresetQuery = <
 
     // build the preset API URL to fetch from
     const url = buildPresetUrl(path, endpoint);
+    let bundled = false;
+
+    const fetchPresets = (from: string) => runtimeFetch<TResponse>(from, {
+      method: HttpMethod.GET,
+      headers: { Accept: 'application/json' },
+    });
 
     try {
       // fetch the presets
-      const response = await runtimeFetch<TResponse>(url, {
-        method: HttpMethod.GET,
-        headers: { Accept: 'application/json' },
+      let response = await fetchPresets(url).catch((error) => {
+        if (isForkUsage(path, endpoint)) {
+          return null;
+        }
+
+        throw error;
       });
+
+      if (isForkUsage(path, endpoint) && !response?.ok) {
+        l.warn(
+          'Couldn\'t download the usage stats, so using the bundled copy instead',
+          '\n', 'url', url, 'status', response?.status,
+        );
+
+        bundled = true;
+        response = await fetchPresets(getResourceUrl(`${endpoint}${env('pkmn-presets-endpoint-suffix')}`));
+      }
 
       // btw, json() here is not async cause it's from runtimeFetch() lmao
       const data = response.json();
@@ -203,8 +227,8 @@ export const buildPresetQuery = <
       throw error;
     }
 
-    // update the cache if enabled
-    if (cacheEnabled && output.length) {
+    // update the cache if enabled (except w/ the bundled copy, so that we'll try downloading again next time)
+    if (cacheEnabled && !bundled && output.length) {
       void writePresetsDb(output);
     }
 

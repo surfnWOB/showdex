@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { type Duration } from 'date-fns';
+import { ForkUsageFormats } from '@showdex/consts/dex';
 import { type CalcdexPokemonPreset, type CalcdexPokemonUsageAlt } from '@showdex/interfaces/calc';
 import {
   usePokemonBundledPresetQuery,
@@ -11,6 +12,7 @@ import {
 import { useCalcdexSettings, useTeamdexPresets } from '@showdex/redux/store';
 import { logger } from '@showdex/utils/debug';
 import {
+  detectChampionsNatDexFormat,
   detectGenFromFormat,
   getGenfulFormat,
   getGenlessFormat,
@@ -18,6 +20,7 @@ import {
   parseBattleFormat,
 } from '@showdex/utils/dex';
 import { type CalcdexPokemonUsageAltSorter, usageAltPercentFinder, usageAltPercentSorter } from '@showdex/utils/presets';
+import { adaptPresetsForChampionsNatDex } from './adaptPresetsForChampionsNatDex';
 import { presetFormatMatches } from './presetFormatMatches';
 
 /**
@@ -199,6 +202,9 @@ export const useBattlePresets = (
   // from bakedex usage bundles instead -- so don't even try (it'd just 404)
   const champions = !randoms && !!genlessFormat?.includes('champions');
 
+  // ...except for Champions NatDex, which borrows the sets of the other Gen 9 formats & has usage stats in our fork
+  const championsNatDex = detectChampionsNatDexFormat(format);
+
   const teambuilderPresets = React.useMemo(() => (
     includeTeambuilder !== 'never'
       && !!gen
@@ -217,8 +223,8 @@ export const useBattlePresets = (
 
   const shouldSkipAny = disabled || !gen || !genlessFormat;
   const shouldSkipBundles = shouldSkipAny || !includePresetsBundles?.length;
-  const shouldSkipFormats = shouldSkipAny || randoms || champions || !downloadSmogonPresets;
-  const shouldSkipFormatStats = shouldSkipAny || randoms || champions || !downloadUsageStats;
+  const shouldSkipFormats = shouldSkipAny || randoms || (champions && !championsNatDex) || !downloadSmogonPresets;
+  const shouldSkipFormatStats = shouldSkipAny || randoms || (champions && !ForkUsageFormats.includes(format)) || !downloadUsageStats;
   const shouldSkipRandoms = shouldSkipAny || !randoms || !downloadRandomsPresets;
   const shouldSkipRandomsStats = shouldSkipAny || !randoms || !downloadUsageStats;
 
@@ -283,6 +289,19 @@ export const useBattlePresets = (
     skip: shouldSkipRandomsStats,
   });
 
+  // separate from presets[] below so that this only runs again when the sets themselves change
+  const adaptedPresets = React.useMemo(() => (championsNatDex ? adaptPresetsForChampionsNatDex([
+    ...((!shouldSkipFormats && formatPresets) || []),
+    ...(bundledPresets || []).filter((p) => p?.source === 'bundle' && !presetFormatMatches(genlessFormat, p)),
+  ], format) : null), [
+    bundledPresets,
+    championsNatDex,
+    format,
+    formatPresets,
+    genlessFormat,
+    shouldSkipFormats,
+  ]);
+
   const presets = React.useMemo<CalcdexPokemonPreset[]>(() => {
     if (randoms) {
       return [...(randomsPresets || [])];
@@ -301,17 +320,19 @@ export const useBattlePresets = (
       // skips both (the pkmn APIs don't publish champs), so it must also IGNORE that cached data here, else
       // cross-format mons (e.g. Great Tusk's gen9ou sets/usage) leak into the pool. Non-skipped formats are
       // unaffected (shouldSkip* is false -> the sources flow through exactly as before).
-      ...((!shouldSkipFormats && formatPresets) || []),
+      ...(adaptedPresets || (!shouldSkipFormats && formatPresets) || []),
       ...((!shouldSkipFormatStats && formatStats) || []),
     ];
 
-    if (!legalFormat || includeOtherMetaPresets) {
+    // note: whatever's left after adapting is usable, so there's nothing else to hide
+    if (!legalFormat || includeOtherMetaPresets || adaptedPresets) {
       return output;
     }
 
     // note: legalLockedFormat() internally removes the gen, so `p.format` being genless is all g
     return output.filter((p) => legalLockedFormat(p.format));
   }, [
+    adaptedPresets,
     bundledPresets,
     formatPresets,
     formatStats,

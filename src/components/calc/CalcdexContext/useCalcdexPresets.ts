@@ -24,14 +24,15 @@ import {
   type CalcdexBattlePresetsHookValue,
   applyPreset,
   detectCompletePreset,
+  findMatchingUsage,
   flattenAlts,
+  guessLikelyUsage,
   guessTeambuilderPreset,
   guessMatchingPresets,
   selectPokemonPresets,
   sortPresetsByFormat,
   sortPresetsByUsage,
   useBattlePresets,
-  findMatchingUsage,
 } from '@showdex/utils/presets';
 
 const l = logger('@showdex/components/calc/useCalcdexPresets()');
@@ -175,7 +176,7 @@ export const useCalcdexPresets = (
         }
 
         let preset: CalcdexPokemonPreset;
-        let [usage] = pokemonUsages;
+        let usage = randoms ? pokemonUsages[0] : guessLikelyUsage(pokemonUsages, pokemon);
 
         if (pokemon.source === 'server' && nonEmptyObject(pokemon.serverStats)) {
           // was gunna use this elsewhere, so I separated it from the map() below, but never ended up needing it lol

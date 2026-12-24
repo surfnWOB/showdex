@@ -8,6 +8,15 @@ import { type PkmnApiSmogonStats } from './PkmnApiSmogonStats';
 export interface PkmnApiSmogonFormatStatsResponse {
   battles: number;
 
+  /**
+   * When the stats were last updated, e.g., `'2026-12-01'`.
+   *
+   * * Only exists in the `ForkUsageFormats`, as pkmn relies on the `Last-Modified` response header instead.
+   *
+   * @since 1.4.2
+   */
+  updated?: string;
+
   pokemon: {
     [speciesForme: string]: PkmnApiSmogonStats;
   };

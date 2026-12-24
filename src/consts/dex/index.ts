@@ -10,4 +10,5 @@ export * from './stats';
 export * from './statuses';
 export * from './terrain';
 export * from './types';
+export * from './usage';
 export * from './weather';

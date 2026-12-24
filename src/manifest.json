@@ -27,6 +27,7 @@
   "host_permissions": [
     "https://play.pokemonshowdown.com/*",
     "https://pkmn.github.io/*",
+    "https://raw.githubusercontent.com/surfnWOB/*",
     "https://bake.dex.tize.io/*"
   ],
 
