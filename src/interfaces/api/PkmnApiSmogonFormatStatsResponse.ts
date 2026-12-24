@@ -9,7 +9,7 @@ export interface PkmnApiSmogonFormatStatsResponse {
   battles: number;
 
   /**
-   * When the stats were last updated, e.g., `'2026-12-01'`.
+   * When the stats were last updated, e.g., `'2026-12-01T16:32:55.000Z'`.
    *
    * * Only exists in the `ForkUsageFormats`, as pkmn relies on the `Last-Modified` response header instead.
    *
