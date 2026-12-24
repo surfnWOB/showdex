@@ -23045,7 +23045,7 @@ index 41c1acbad2c2870c446a6c0c01a924f31dc9f38a..26fc5bbd7ee65a57bb56941078cfac05
 +export declare function calculateFinalModsSMSSSV(_gen: Generation, // unused as of commit 7eceb6b on 2025/08/04
 +attacker: Pokemon, defender: Pokemon, move: Move, field: Field, desc: RawDesc, isCritical: boolean, typeEffectiveness: number, hitCount?: number): any[];
 diff --git a/dist/mechanics/gen789.js b/dist/mechanics/gen789.js
-index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622bac4a487 100644
+index d2c9135..0143694 100644
 --- a/dist/mechanics/gen789.js
 +++ b/dist/mechanics/gen789.js
 @@ -1,12 +1,14 @@
@@ -23130,7 +23130,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
 -    var defenderAbilityIgnored = defender.hasAbility('Armor Tail', 'Aroma Veil', 'Aura Break', 'Battle Armor', 'Big Pecks', 'Bulletproof', 'Clear Body', 'Contrary', 'Damp', 'Dazzling', 'Disguise', 'Dry Skin', 'Earth Eater', 'Filter', 'Flash Fire', 'Flower Gift', 'Flower Veil', 'Fluffy', 'Friend Guard', 'Fur Coat', 'Good as Gold', 'Grass Pelt', 'Guard Dog', 'Heatproof', 'Heavy Metal', 'Hyper Cutter', 'Ice Face', 'Ice Scales', 'Illuminate', 'Immunity', 'Inner Focus', 'Insomnia', 'Keen Eye', 'Leaf Guard', 'Levitate', 'Light Metal', 'Lightning Rod', 'Limber', 'Magic Bounce', 'Magma Armor', 'Marvel Scale', "Mind's Eye", 'Mirror Armor', 'Motor Drive', 'Multiscale', 'Oblivious', 'Overcoat', 'Own Tempo', 'Pastel Veil', 'Punk Rock', 'Purifying Salt', 'Queenly Majesty', 'Sand Veil', 'Sap Sipper', 'Shell Armor', 'Shield Dust', 'Simple', 'Snow Cloak', 'Solid Rock', 'Soundproof', 'Sticky Hold', 'Storm Drain', 'Sturdy', 'Suction Cups', 'Sweet Veil', 'Tangled Feet', 'Telepathy', 'Tera Shell', 'Thermal Exchange', 'Thick Fat', 'Unaware', 'Vital Spirit', 'Volt Absorb', 'Water Absorb', 'Water Bubble', 'Water Veil', 'Well-Baked Body', 'White Smoke', 'Wind Rider', 'Wonder Guard', 'Wonder Skin');
 -    var attackerIgnoresAbility = attacker.hasAbility('Mold Breaker', 'Teravolt', 'Turboblaze');
 -    var moveIgnoresAbility = move.named('G-Max Drum Solo', 'G-Max Fire Ball', 'G-Max Hydrosnipe', 'Light That Burns the Sky', 'Menacing Moonraze Maelstrom', 'Moongeist Beam', 'Photon Geyser', 'Searing Sunraze Smash', 'Sunsteel Strike');
-+    const defenderAbilityIgnored = defender.hasAbility('Armor Tail', 'Aroma Veil', 'Aura Break', 'Battle Armor', 'Big Pecks', 'Bulletproof', 'Clear Body', 'Contrary', 'Damp', 'Dazzling', 'Disguise', 'Dry Skin', 'Earth Eater', 'Eelevate', 'Filter', 'Flash Fire', 'Flower Gift', 'Flower Veil', 'Fluffy', 'Friend Guard', 'Fur Coat', 'Good as Gold', 'Grass Pelt', 'Guard Dog', 'Heatproof', 'Heavy Metal', 'Hyper Cutter', 'Ice Face', 'Ice Scales', 'Illuminate', 'Immunity', 'Inner Focus', 'Insomnia', 'Keen Eye', 'Leaf Guard', 'Levitate', 'Light Metal', 'Lightning Rod', 'Limber', 'Magic Bounce', 'Magma Armor', 'Marvel Scale', "Mind's Eye", 'Mirror Armor', 'Motor Drive', 'Multiscale', 'Oblivious', 'Overcoat', 'Own Tempo', 'Pastel Veil', 'Punk Rock', 'Purifying Salt', 'Queenly Majesty', 'Sand Veil', 'Sap Sipper', 'Shell Armor', 'Shield Dust', 'Simple', 'Snow Cloak', 'Solid Rock', 'Soundproof', 'Sticky Hold', 'Storm Drain', 'Sturdy', 'Suction Cups', 'Sweet Veil', 'Tangled Feet', 'Telepathy', 'Tera Shell', 'Thermal Exchange', 'Thick Fat', 'Unaware', 'Vital Spirit', 'Volt Absorb', 'Water Absorb', 'Water Bubble', 'Water Veil', 'Well-Baked Body', 'White Smoke', 'Wind Rider', 'Wonder Guard', 'Wonder Skin');
++    const defenderAbilityIgnored = defender.hasAbility('Armor Tail', 'Aroma Veil', 'Aura Break', 'Aura Guard', 'Battle Armor', 'Big Pecks', 'Bulletproof', 'Clear Body', 'Contrary', 'Damp', 'Dazzling', 'Disguise', 'Dry Skin', 'Earth Eater', 'Eelevate', 'Filter', 'Flash Fire', 'Flower Gift', 'Flower Veil', 'Fluffy', 'Friend Guard', 'Fur Coat', 'Good as Gold', 'Grass Pelt', 'Guard Dog', 'Heatproof', 'Heavy Metal', 'Hyper Cutter', 'Ice Face', 'Ice Scales', 'Illuminate', 'Immunity', 'Inner Focus', 'Insomnia', 'Keen Eye', 'Leaf Guard', 'Levitate', 'Light Metal', 'Lightning Rod', 'Limber', 'Magic Bounce', 'Magma Armor', 'Marvel Scale', "Mind's Eye", 'Mirror Armor', 'Motor Drive', 'Multiscale', 'Oblivious', 'Overcoat', 'Own Tempo', 'Pastel Veil', 'Punk Rock', 'Purifying Salt', 'Queenly Majesty', 'Sand Veil', 'Sap Sipper', 'Shell Armor', 'Shield Dust', 'Simple', 'Snow Cloak', 'Solid Rock', 'Soundproof', 'Sticky Hold', 'Storm Drain', 'Sturdy', 'Suction Cups', 'Sweet Veil', 'Tangled Feet', 'Telepathy', 'Tera Shell', 'Thermal Exchange', 'Thick Fat', 'Unaware', 'Vital Spirit', 'Volt Absorb', 'Water Absorb', 'Water Bubble', 'Water Veil', 'Well-Baked Body', 'White Smoke', 'Wind Rider', 'Wonder Guard', 'Wonder Skin');
 +    const attackerIgnoresAbility = attacker.hasAbility('Mold Breaker', 'Teravolt', 'Turboblaze');
 +    const moveIgnoresAbility = move.named('G-Max Drum Solo', 'G-Max Fire Ball', 'G-Max Hydrosnipe', 'Light That Burns the Sky', 'Menacing Moonraze Maelstrom', 'Moongeist Beam', 'Photon Geyser', 'Searing Sunraze Smash', 'Sunsteel Strike');
      if (defenderAbilityIgnored && (attackerIgnoresAbility || moveIgnoresAbility)) {
@@ -23308,6 +23308,15 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      if (defender.teraType && defender.teraType !== 'Stellar') {
          typeEffectiveness = (0, util_2.getMoveEffectiveness)(gen, move, defender.teraType, isGhostRevealed, field.isGravity, isRingTarget);
      }
+@@ -296,7 +317,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
+             (!(defender.hasStatus('slp') || defender.hasAbility('Comatose')))) ||
+         (move.named('Steel Roller') && !field.terrain) ||
+         (move.named('Poltergeist') &&
+-            (!defender.item || ((0, util_2.isQPActive)(defender, field) && defender.hasItem('Booster Energy'))))) {
++            (!defender.item || (0, util_2.isBoosterEnergySpent)(defender, field)))) {
+         return result;
+     }
+     if ((field.hasWeather('Harsh Sunshine') && move.hasType('Water')) ||
 @@ -310,10 +331,11 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
          desc.weather = field.weather;
      }
@@ -23346,7 +23355,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      if (fixedDamage) {
          if (attacker.hasAbility('Parental Bond')) {
              result.damage = [fixedDamage, fixedDamage];
-@@ -368,7 +390,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
+@@ -368,20 +390,26 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
          return result;
      }
      if (move.named('Guardian of Alola')) {
@@ -23355,12 +23364,19 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          if (field.defenderSide.isProtected && attacker.item && attacker.item.includes(' Z')) {
              zLostHP = Math.ceil(zLostHP / 4 - 0.5);
          }
-@@ -376,12 +398,12 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
+         result.damage = zLostHP;
          return result;
      }
-     if (move.named('Nature\'s Madness')) {
+-    if (move.named('Nature\'s Madness')) {
 -        var lostHP = field.defenderSide.isProtected ? 0 : Math.floor(defender.curHP() / 2);
-+        const lostHP = field.defenderSide.isProtected ? 0 : Math.floor(defender.curHP() / 2);
++    if (move.named('Endeavor')) {
++        result.damage = field.defenderSide.isProtected
++            ? 0
++            : Math.max(0, defender.curHP() - attacker.curHP());
++        return result;
++    }
++    if (move.named('Nature\'s Madness', 'Super Fang', 'Ruination')) {
++        const lostHP = field.defenderSide.isProtected ? 0 : Math.max(1, Math.floor(defender.curHP() / 2));
          result.damage = lostHP;
          return result;
      }
@@ -23370,7 +23386,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          for (stat in defender.boosts) {
              if (defender.boosts[stat] > 0) {
                  attacker.boosts[stat] +=
-@@ -399,16 +421,27 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
+@@ -399,16 +427,27 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
      if (move.hits > 1) {
          desc.hits = move.hits;
      }
@@ -23405,7 +23421,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      if ((attacker.hasAbility('Triage') && move.drain) ||
          (attacker.hasAbility('Gale Wings') &&
              move.hasType('Flying') &&
-@@ -419,86 +452,103 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
+@@ -419,86 +458,103 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
      if (hasTerrainSeed(defender) &&
          field.hasTerrain(defender.item.substring(0, defender.item.indexOf(' '))) &&
          items_1.SEED_BOOSTED_STAT[defender.item] === defenseStat) {
@@ -23543,7 +23559,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      switch (move.name) {
          case 'Payback':
              basePower = move.bp * (turnOrder === 'last' ? 2 : 1);
-@@ -510,14 +560,14 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
+@@ -510,14 +566,14 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
              desc.moveBP = basePower;
              break;
          case 'Pursuit':
@@ -23560,7 +23576,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
              basePower = r >= 4 ? 150 : r >= 3 ? 120 : r >= 2 ? 80 : r >= 1 ? 60 : 40;
              if (defender.stats.spe === 0)
                  basePower = 40;
-@@ -535,12 +585,13 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
+@@ -535,12 +591,13 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
              break;
          case 'Low Kick':
          case 'Grass Knot':
@@ -23575,7 +23591,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
              basePower = move.bp * (defender.status || defender.hasAbility('Comatose') ? 2 : 1);
              desc.moveBP = basePower;
              break;
-@@ -550,7 +601,7 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
+@@ -550,7 +607,7 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
              break;
          case 'Heavy Slam':
          case 'Heat Crash':
@@ -23584,7 +23600,13 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
                  (0, util_2.getWeight)(defender, desc, 'defender');
              basePower = wr >= 5 ? 120 : wr >= 4 ? 100 : wr >= 3 ? 80 : wr >= 2 ? 60 : 40;
              desc.moveBP = basePower;
-@@ -568,8 +619,10 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
+@@ -563,13 +620,15 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
+         case 'Acrobatics':
+             basePower = move.bp * (attacker.hasItem('Flying Gem') ||
+                 (!attacker.item ||
+-                    ((0, util_2.isQPActive)(attacker, field) && attacker.hasItem('Booster Energy'))) ? 2 : 1);
++                    (0, util_2.isBoosterEnergySpent)(attacker, field)) ? 2 : 1);
+             desc.moveBP = basePower;
              break;
          case 'Assurance':
              basePower = move.bp * (defender.hasAbility('Parental Bond (Child)') ? 2 : 1);
@@ -23595,7 +23617,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
              basePower = move.bp * (defender.hasStatus('slp') || defender.hasAbility('Comatose') ? 2 : 1);
              desc.moveBP = basePower;
              break;
-@@ -578,9 +631,11 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
+@@ -578,9 +637,11 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
              desc.moveBP = basePower;
              break;
          case 'Weather Ball':
@@ -23609,7 +23631,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
                  basePower = move.bp;
              desc.moveBP = basePower;
              break;
-@@ -612,13 +667,13 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
+@@ -612,13 +673,13 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
              break;
          case 'Flail':
          case 'Reversal':
@@ -23625,7 +23647,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
                  basePower = gift.p;
                  desc.attackerItem = attacker.item;
                  desc.moveBP = move.bp;
-@@ -630,6 +685,7 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
+@@ -630,6 +691,7 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
          case 'Nature Power':
              move.category = 'Special';
              move.secondaries = true;
@@ -23633,7 +23655,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
              if (attacker.hasAbility('Prankster') && defender.types.includes('Dark')) {
                  basePower = 0;
                  desc.moveName = 'Nature Power';
-@@ -650,6 +706,8 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
+@@ -650,6 +712,8 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
                      desc.moveName = 'Moonblast';
                      break;
                  case 'Psychic':
@@ -23642,7 +23664,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
                      if (attacker.hasAbility('Prankster') && (0, util_2.isGrounded)(defender, field)) {
                          basePower = 0;
                          desc.attackerAbility = 'Prankster';
-@@ -664,18 +722,20 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
+@@ -664,18 +728,20 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
                      desc.moveName = 'Tri Attack';
              }
              break;
@@ -23675,7 +23697,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          case 'Crush Grip':
          case 'Wring Out':
              basePower = 100 * Math.floor((defender.curHP() * 4096) / defender.maxHP());
-@@ -694,13 +754,23 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
+@@ -694,13 +760,23 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
          default:
              basePower = move.bp;
      }
@@ -23703,7 +23725,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      basePower = (0, util_2.OF16)(Math.max(1, (0, util_2.pokeRound)((basePower * (0, util_2.chainMods)(bpMods, 41, 2097152)) / 4096)));
      if (attacker.teraType &&
          ((move.type === attacker.teraType && attacker.hasType(attacker.teraType)) ||
-@@ -712,16 +782,19 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
+@@ -712,16 +788,19 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
          basePower = 60;
          desc.moveBP = 60;
      }
@@ -23726,7 +23748,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          (defender.name.includes('Giratina-Origin') && defenderItem.includes('Griseous')) ||
          (defender.name.includes('Arceus') && defenderItem.includes('Plate')) ||
          (defender.name.includes('Genesect') && defenderItem.includes('Drive')) ||
-@@ -735,11 +808,14 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
+@@ -735,11 +814,15 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
          (defender.name.includes('Ogerpon-Hearthflame') && defenderItem === 'Hearthflame Mask') ||
          (defender.name.includes('Ogerpon-Wellspring') && defenderItem === 'Wellspring Mask') ||
          (defender.named('Venomicon-Epilogue') && defenderItem === 'Vile Vial');
@@ -23736,13 +23758,23 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
 -        var item = gen.items.get((0, util_1.toID)(defenderItem));
 +        const item = gen.items.get((0, util_1.toID)(defenderItem));
          resistedKnockOffDamage = !!(item.megaStone &&
-             (item.megaStone[defender.name] || Object.values(item.megaStone).includes(defender.name)));
+-            (item.megaStone[defender.name] || Object.values(item.megaStone).includes(defender.name)));
++            (item.megaStone[defender.species.baseSpecies || defender.name] ||
++                Object.values(item.megaStone).includes(defender.name)));
      }
 +    // Resist knock off damage if your item was already knocked off
      if (!resistedKnockOffDamage && hit > 1 && !defender.hasAbility('Sticky Hold')) {
          resistedKnockOffDamage = true;
      }
-@@ -768,13 +844,13 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
+@@ -761,20 +844,20 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
+         bpMods.push(6144);
+         desc.moveBP = basePower * 1.5;
+     }
+-    else if (move.named('Solar Beam', 'Solar Blade') &&
++    else if (move.named('Solar Beam', 'Solar Blade') && !attacker.hasAbility('Mega Sol') &&
+         field.hasWeather('Rain', 'Heavy Rain', 'Sand', 'Hail', 'Snow')) {
+         bpMods.push(2048);
+         desc.moveBP = basePower / 2;
          desc.weather = field.weather;
      }
      else if (move.named('Collision Course', 'Electro Drift')) {
@@ -23761,7 +23793,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          if (type1Effectiveness * type2Effectiveness >= 2) {
              bpMods.push(5461);
              desc.moveBP = basePower * (5461 / 4096);
-@@ -784,7 +860,8 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
+@@ -784,7 +867,8 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
          bpMods.push(6144);
          desc.isHelpingHand = true;
      }
@@ -23771,7 +23803,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      if ((0, util_2.isGrounded)(attacker, field)) {
          if ((field.hasTerrain('Electric') && move.hasType('Electric')) ||
              (field.hasTerrain('Grassy') && move.hasType('Grass')) ||
-@@ -800,6 +877,8 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
+@@ -800,6 +884,8 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
              desc.terrain = field.terrain;
          }
      }
@@ -23780,7 +23812,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      if ((attacker.hasAbility('Technician') && basePower <= 60) ||
          (attacker.hasAbility('Flare Boost') &&
              attacker.hasStatus('brn') && move.category === 'Special') ||
-@@ -812,15 +891,19 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
+@@ -812,15 +898,19 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
          bpMods.push(6144);
          desc.attackerAbility = attacker.ability;
      }
@@ -23809,7 +23841,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      if (auraActive) {
          if (auraBreak) {
              bpMods.push(3072);
-@@ -835,12 +918,13 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
+@@ -835,12 +925,13 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
                  desc.defenderAbility = defender.ability;
          }
      }
@@ -23824,7 +23856,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          (attacker.hasAbility('Tough Claws') && move.flags.contact) ||
          (attacker.hasAbility('Punk Rock') && move.flags.sound)) {
          bpMods.push(5325);
-@@ -865,6 +949,8 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
+@@ -865,6 +956,8 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
          }
          desc.attackerAbility = attacker.ability;
      }
@@ -23833,7 +23865,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      if (!move.isMax && hasAteAbilityTypeChange) {
          bpMods.push(4915);
      }
-@@ -882,12 +968,13 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
+@@ -882,12 +975,13 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
          desc.defenderAbility = defender.ability;
      }
      if (attacker.hasAbility('Supreme Overlord') && attacker.alliesFainted) {
@@ -23849,7 +23881,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          bpMods.push(5325);
          desc.attackerItem = attacker.item;
      }
-@@ -925,13 +1012,13 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
+@@ -925,13 +1019,13 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
      return bpMods;
  }
  exports.calculateBPModsSMSSSV = calculateBPModsSMSSSV;
@@ -23869,7 +23901,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      desc.attackEVs =
          move.named('Foul Play')
              ? (0, util_2.getStatDescriptionText)(gen, attackSource, attackStat, field.defenderSide.isPowerTrick)
-@@ -941,7 +1028,7 @@ function calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCri
+@@ -941,7 +1035,7 @@ function calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCri
              desc.isPowerTrickAttacker = true;
          }
      }
@@ -23878,7 +23910,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      if (boosts === 0 || (isCritical && boosts < 0)) {
          attack = attackSource.rawStats[attackStat];
      }
-@@ -953,17 +1040,19 @@ function calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCri
+@@ -953,17 +1047,19 @@ function calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCri
          attack = (0, util_2.getModifiedStat)(attackSource.rawStats[attackStat], boosts);
          desc.attackBoost = boosts;
      }
@@ -23900,7 +23932,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      if ((attacker.hasAbility('Slow Start') && attacker.abilityOn &&
          (move.category === 'Physical' || (move.category === 'Special' && move.isZ))) ||
          (attacker.hasAbility('Defeatist') && attacker.curHP() <= attacker.maxHP() / 2)) {
-@@ -981,7 +1070,9 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc) {
+@@ -981,7 +1077,9 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc) {
          desc.attackerAbility = attacker.ability;
          desc.weather = field.weather;
      }
@@ -23911,7 +23943,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          !attacker.isDynamaxed)) {
          atMods.push(6144);
          desc.attackerAbility = attacker.ability;
-@@ -1002,7 +1093,8 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc) {
+@@ -1002,7 +1100,8 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc) {
      }
      else if ((attacker.hasAbility('Steelworker') && move.hasType('Steel')) ||
          (attacker.hasAbility('Dragon\'s Maw') && move.hasType('Dragon')) ||
@@ -23921,7 +23953,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          atMods.push(6144);
          desc.attackerAbility = attacker.ability;
      }
-@@ -1042,9 +1134,10 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc) {
+@@ -1042,9 +1141,10 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc) {
          atMods.push(2048);
          desc.defenderAbility = defender.ability;
      }
@@ -23934,7 +23966,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          !attacker.hasAbility('Vessel of Ruin');
      if ((isTabletsOfRuinActive && move.category === 'Physical') ||
          (isVesselOfRuinActive && move.category === 'Special')) {
-@@ -1079,6 +1172,7 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc) {
+@@ -1079,6 +1179,7 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc) {
          (attacker.hasItem('Light Ball') && attacker.name.includes('Pikachu') && !move.isZ)) {
          atMods.push(8192);
          desc.attackerItem = attacker.item;
@@ -23942,7 +23974,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      }
      else if (!move.isZ && !move.isMax &&
          ((attacker.hasItem('Choice Band') && move.category === 'Physical') ||
-@@ -1089,16 +1183,16 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc) {
+@@ -1089,16 +1190,16 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc) {
      return atMods;
  }
  exports.calculateAtModsSMSSSV = calculateAtModsSMSSSV;
@@ -23965,7 +23997,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      if (boosts === 0 ||
          (isCritical && boosts > 0) ||
          move.ignoreDefensive) {
-@@ -1112,6 +1206,7 @@ function calculateDefenseSMSSSV(gen, attacker, defender, move, field, desc, isCr
+@@ -1112,6 +1213,7 @@ function calculateDefenseSMSSSV(gen, attacker, defender, move, field, desc, isCr
          defense = (0, util_2.getModifiedStat)(defender.rawStats[defenseStat], boosts);
          desc.defenseBoost = boosts;
      }
@@ -23973,7 +24005,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      if (field.hasWeather('Sand') && defender.hasType('Rock') && !hitsPhysical) {
          defense = (0, util_2.pokeRound)((defense * 3) / 2);
          desc.weather = field.weather;
-@@ -1120,15 +1215,15 @@ function calculateDefenseSMSSSV(gen, attacker, defender, move, field, desc, isCr
+@@ -1120,15 +1222,15 @@ function calculateDefenseSMSSSV(gen, attacker, defender, move, field, desc, isCr
          defense = (0, util_2.pokeRound)((defense * 3) / 2);
          desc.weather = field.weather;
      }
@@ -23994,7 +24026,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
      if (defender.hasAbility('Marvel Scale') && defender.status && hitsPhysical) {
          dfMods.push(6144);
          desc.defenderAbility = defender.ability;
-@@ -1158,9 +1253,10 @@ function calculateDfModsSMSSSV(gen, attacker, defender, move, field, desc, isCri
+@@ -1158,9 +1260,10 @@ function calculateDfModsSMSSSV(gen, attacker, defender, move, field, desc, isCri
          dfMods.push(8192);
          desc.defenderAbility = defender.ability;
      }
@@ -24007,7 +24039,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          !defender.hasAbility('Beads of Ruin');
      if ((isSwordOfRuinActive && hitsPhysical) ||
          (isBeadsOfRuinActive && !hitsPhysical)) {
-@@ -1193,10 +1289,15 @@ function calculateDfModsSMSSSV(gen, attacker, defender, move, field, desc, isCri
+@@ -1193,10 +1296,15 @@ function calculateDfModsSMSSSV(gen, attacker, defender, move, field, desc, isCri
      return dfMods;
  }
  exports.calculateDfModsSMSSSV = calculateDfModsSMSSSV;
@@ -24027,7 +24059,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          ['allAdjacent', 'allAdjacentFoes'].includes(move.target);
      if (isSpread) {
          baseDamage = (0, util_2.pokeRound)((0, util_2.OF32)(baseDamage * 3072) / 4096);
-@@ -1204,20 +1305,23 @@ function calculateBaseDamageSMSSSV(gen, attacker, defender, basePower, attack, d
+@@ -1204,20 +1312,23 @@ function calculateBaseDamageSMSSSV(gen, attacker, defender, basePower, attack, d
      if (attacker.hasAbility('Parental Bond (Child)')) {
          baseDamage = (0, util_2.pokeRound)((0, util_2.OF32)(baseDamage * 1024) / 4096);
      }
@@ -24058,7 +24090,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          }
      }
      if (isCritical) {
-@@ -1226,17 +1330,18 @@ function calculateBaseDamageSMSSSV(gen, attacker, defender, basePower, attack, d
+@@ -1226,17 +1337,18 @@ function calculateBaseDamageSMSSSV(gen, attacker, defender, basePower, attack, d
      }
      return baseDamage;
  }
@@ -24081,7 +24113,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          finalMods.push(field.gameType !== 'Singles' ? 2732 : 2048);
          desc.isLightScreen = true;
      }
-@@ -1267,7 +1372,8 @@ function calculateFinalModsSMSSSV(gen, attacker, defender, move, field, desc, is
+@@ -1267,7 +1379,8 @@ function calculateFinalModsSMSSSV(gen, attacker, defender, move, field, desc, is
          finalMods.push(2048);
          desc.defenderAbility = defender.ability;
      }
@@ -24091,7 +24123,7 @@ index d2c9135ce9fea52c2047b3a9f7875d1468d771d5..113dea22ebc0f0e49879e9aaea476622
          finalMods.push(2048);
          desc.defenderAbility = defender.ability;
      }
-@@ -1297,7 +1403,7 @@ function calculateFinalModsSMSSSV(gen, attacker, defender, move, field, desc, is
+@@ -1297,7 +1410,7 @@ function calculateFinalModsSMSSSV(gen, attacker, defender, move, field, desc, is
          desc.attackerItem = attacker.item;
      }
      else if (attacker.hasItem('Metronome') && move.timesUsedWithMetronome >= 1) {
@@ -24110,10 +24142,10 @@ index fa40016f84a688cbd459c086560408007b1444fe..be27a7740347f93692667c889f654929
 +{"version":3,"file":"gen789.js","sourceRoot":"","sources":["../../src/mechanics/gen789.ts"],"names":[],"mappings":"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"}
 \ No newline at end of file
 diff --git a/dist/mechanics/util.d.ts b/dist/mechanics/util.d.ts
-index de487791cb7136052bc9ecdae5f5928a7d01558e..9555c472522de10146db8e37688d0c19b9f48020 100644
+index de48779..b8581a0 100644
 --- a/dist/mechanics/util.d.ts
 +++ b/dist/mechanics/util.d.ts
-@@ -7,26 +7,51 @@ export declare function isGrounded(pokemon: Pokemon, field: Field): boolean;
+@@ -7,26 +7,52 @@ export declare function isGrounded(pokemon: Pokemon, field: Field): boolean;
  export declare function getModifiedStat(stat: number, mod: number, gen?: Generation): number;
  export declare function computeFinalStats(gen: Generation, attacker: Pokemon, defender: Pokemon, field: Field, ...stats: StatID[]): void;
  export declare function getFinalSpeed(gen: Generation, pokemon: Pokemon, field: Field, side: Side): number;
@@ -24154,6 +24186,7 @@ index de487791cb7136052bc9ecdae5f5928a7d01558e..9555c472522de10146db8e37688d0c19
 + */
  export declare function getQPBoostedStat(pokemon: Pokemon, gen?: Generation): StatID;
  export declare function isQPActive(pokemon: Pokemon, field: Field): boolean;
++export declare function isBoosterEnergySpent(pokemon: Pokemon, field: Field): boolean;
  export declare function getFinalDamage(baseAmount: number, i: number, effectiveness: number, isBurned: boolean, stabMod: number, finalMod: number, protect?: boolean): number;
 +/**
 + * Determines which move category Shell Side Arm should behave as.
@@ -24174,7 +24207,7 @@ index de487791cb7136052bc9ecdae5f5928a7d01558e..9555c472522de10146db8e37688d0c19
  export declare function getWeight(pokemon: Pokemon, desc: RawDesc, role: 'defender' | 'attacker'): number;
  export declare function getStabMod(pokemon: Pokemon, move: Move, desc: RawDesc): number;
 diff --git a/dist/mechanics/util.js b/dist/mechanics/util.js
-index b18f9b7edacdc77dbc5e9f944a4985d36a27219a..12d7610fd4b2684f460d419c39df9e006d5e2d01 100644
+index b18f9b7..c32a512 100644
 --- a/dist/mechanics/util.js
 +++ b/dist/mechanics/util.js
 @@ -1,45 +1,9 @@
@@ -24710,7 +24743,7 @@ index b18f9b7edacdc77dbc5e9f944a4985d36a27219a..12d7610fd4b2684f460d419c39df9e00
      }
      return bestStat;
  }
-@@ -537,17 +497,19 @@ function isQPActive(pokemon, field) {
+@@ -537,17 +497,31 @@ function isQPActive(pokemon, field) {
      if (!pokemon.boostedStat) {
          return false;
      }
@@ -24727,6 +24760,18 @@ index b18f9b7edacdc77dbc5e9f944a4985d36a27219a..12d7610fd4b2684f460d419c39df9e00
          (pokemon.boostedStat !== 'auto'));
  }
  exports.isQPActive = isQPActive;
++/**
++ * Booster Energy is only used up when neither the sun (Protosynthesis) nor Electric Terrain
++ * (Quark Drive) is there to activate the holder's Ability for free.
++ */
++function isBoosterEnergySpent(pokemon, field) {
++    if (!pokemon.hasItem('Booster Energy') || !isQPActive(pokemon, field)) {
++        return false;
++    }
++    return !((pokemon.hasAbility('Protosynthesis') && (field.weather || '').includes('Sun')) ||
++        (pokemon.hasAbility('Quark Drive') && field.terrain === 'Electric'));
++}
++exports.isBoosterEnergySpent = isBoosterEnergySpent;
  function getFinalDamage(baseAmount, i, effectiveness, isBurned, stabMod, finalMod, protect) {
 -    var damageAmount = Math.floor(OF32(baseAmount * (85 + i)) / 100);
 +    let damageAmount = Math.floor(OF32(baseAmount * (85 + i)) / 100);
@@ -24735,7 +24780,7 @@ index b18f9b7edacdc77dbc5e9f944a4985d36a27219a..12d7610fd4b2684f460d419c39df9e00
      if (stabMod !== 4096)
          damageAmount = OF32(damageAmount * stabMod) / 4096;
      damageAmount = Math.floor(OF32(pokeRound(damageAmount) * effectiveness));
-@@ -558,9 +520,24 @@ function getFinalDamage(baseAmount, i, effectiveness, isBurned, stabMod, finalMo
+@@ -558,9 +532,24 @@ function getFinalDamage(baseAmount, i, effectiveness, isBurned, stabMod, finalMo
      return OF16(pokeRound(Math.max(1, OF32(damageAmount * finalMod) / 4096)));
  }
  exports.getFinalDamage = getFinalDamage;
@@ -24762,7 +24807,7 @@ index b18f9b7edacdc77dbc5e9f944a4985d36a27219a..12d7610fd4b2684f460d419c39df9e00
      if (wonderRoomActive) {
          physicalDamage = source.stats.atk / target.stats.spd;
          specialDamage = source.stats.spa / target.stats.def;
-@@ -569,23 +546,24 @@ function getShellSideArmCategory(source, target, wonderRoomActive) {
+@@ -569,23 +558,24 @@ function getShellSideArmCategory(source, target, wonderRoomActive) {
  }
  exports.getShellSideArmCategory = getShellSideArmCategory;
  function getWeight(pokemon, desc, role) {
@@ -24792,7 +24837,7 @@ index b18f9b7edacdc77dbc5e9f944a4985d36a27219a..12d7610fd4b2684f460d419c39df9e00
      if (pokemon.hasOriginalType(move.type)) {
          stabMod += 2048;
      }
-@@ -593,7 +571,7 @@ function getStabMod(pokemon, move, desc) {
+@@ -593,7 +583,7 @@ function getStabMod(pokemon, move, desc) {
          stabMod += 2048;
          desc.attackerAbility = pokemon.ability;
      }
@@ -24801,7 +24846,7 @@ index b18f9b7edacdc77dbc5e9f944a4985d36a27219a..12d7610fd4b2684f460d419c39df9e00
      if (teraType === move.type && teraType !== 'Stellar') {
          stabMod += 2048;
          desc.attackerTera = teraType;
-@@ -605,10 +583,8 @@ function getStabMod(pokemon, move, desc) {
+@@ -605,10 +595,8 @@ function getStabMod(pokemon, move, desc) {
      return stabMod;
  }
  exports.getStabMod = getStabMod;
@@ -24814,7 +24859,7 @@ index b18f9b7edacdc77dbc5e9f944a4985d36a27219a..12d7610fd4b2684f460d419c39df9e00
          ((move.isStellarFirstUse && turns === 0) || pokemon.named('Terapagos-Stellar'));
      if (isStellarBoosted) {
          if (pokemon.hasOriginalType(move.type)) {
-@@ -622,31 +598,21 @@ function getStellarStabMod(pokemon, move, stabMod, turns) {
+@@ -622,31 +610,21 @@ function getStellarStabMod(pokemon, move, stabMod, turns) {
  }
  exports.getStellarStabMod = getStellarStabMod;
  function countBoosts(gen, boosts) {
@@ -24854,7 +24899,7 @@ index b18f9b7edacdc77dbc5e9f944a4985d36a27219a..12d7610fd4b2684f460d419c39df9e00
      if (wonderRoomActive) {
          if (stat === 'def') {
              stat = 'spd';
-@@ -663,8 +629,9 @@ function getStatDescriptionText(gen, pokemon, stat, powerTrickActive, wonderRoom
+@@ -663,8 +641,9 @@ function getStatDescriptionText(gen, pokemon, stat, powerTrickActive, wonderRoom
              stat = 'atk';
          }
      }
@@ -24866,7 +24911,7 @@ index b18f9b7edacdc77dbc5e9f944a4985d36a27219a..12d7610fd4b2684f460d419c39df9e00
          (stat === 'hp' || nature.plus === nature.minus ? ''
              : nature.plus === stat ? '+'
                  : nature.minus === stat ? '-'
-@@ -673,9 +640,9 @@ function getStatDescriptionText(gen, pokemon, stat, powerTrickActive, wonderRoom
+@@ -673,9 +652,9 @@ function getStatDescriptionText(gen, pokemon, stat, powerTrickActive, wonderRoom
      if (stat !== initialStat) {
          desc = desc + ' (' + stats_1.Stats.displayStat(stat) + ')';
      }
@@ -24878,7 +24923,7 @@ index b18f9b7edacdc77dbc5e9f944a4985d36a27219a..12d7610fd4b2684f460d419c39df9e00
      return desc;
  }
  exports.getStatDescriptionText = getStatDescriptionText;
-@@ -692,14 +659,17 @@ function handleFixedDamageMoves(attacker, move) {
+@@ -692,14 +671,17 @@ function handleFixedDamageMoves(attacker, move) {
      return 0;
  }
  exports.handleFixedDamageMoves = handleFixedDamageMoves;
@@ -41363,7 +41408,7 @@ index 10892b94f86f7c4c0382df7ae35fd9a84b6985b1..df0dbd807a8066dfc0b0618f912615d1
    const isSpread = field.gameType !== 'Singles' &&
      ['allAdjacent', 'allAdjacentFoes'].includes(move.target);
 diff --git a/src/mechanics/gen789.ts b/src/mechanics/gen789.ts
-index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263ccdc14043 100644
+index 3b6a676..f51f585 100644
 --- a/src/mechanics/gen789.ts
 +++ b/src/mechanics/gen789.ts
 @@ -1,3 +1,4 @@
@@ -41380,7 +41425,15 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    getStatDescriptionText,
    getFinalDamage,
    getModifiedStat,
-@@ -54,7 +55,8 @@ export function calculateSMSSSV(
+@@ -44,6 +45,7 @@ import {
+   isGrounded,
+   OF16, OF32,
+   pokeRound,
++  isBoosterEnergySpent,
+   isQPActive,
+   getStabMod,
+   getStellarStabMod,
+@@ -54,7 +56,8 @@ export function calculateSMSSSV(
    attacker: Pokemon,
    defender: Pokemon,
    move: Move,
@@ -41390,7 +41443,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
  ) {
    // #region Initial
  
-@@ -124,9 +126,9 @@ export function calculateSMSSSV(
+@@ -124,9 +127,9 @@ export function calculateSMSSSV(
      move.category = attacker.stats.atk > attacker.stats.spa ? 'Physical' : 'Special';
    }
  
@@ -41402,7 +41455,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
      return result;
    }
  
-@@ -142,7 +144,7 @@ export function calculateSMSSSV(
+@@ -142,7 +145,7 @@ export function calculateSMSSSV(
    }
  
    const breaksProtect = move.breaksProtect || move.isZ || attacker.isDynamaxed ||
@@ -41411,8 +41464,12 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
  
    if (field.defenderSide.isProtected && !breaksProtect) {
      desc.isProtected = true;
-@@ -160,24 +162,24 @@ export function calculateSMSSSV(
-     'Armor Tail', 'Aroma Veil', 'Aura Break', 'Battle Armor',
+@@ -157,27 +160,27 @@ export function calculateSMSSSV(
+   }
+ 
+   const defenderAbilityIgnored = defender.hasAbility(
+-    'Armor Tail', 'Aroma Veil', 'Aura Break', 'Battle Armor',
++    'Armor Tail', 'Aroma Veil', 'Aura Break', 'Aura Guard', 'Battle Armor',
      'Big Pecks', 'Bulletproof', 'Clear Body', 'Contrary',
      'Damp', 'Dazzling', 'Disguise', 'Dry Skin',
 -    'Earth Eater', 'Filter', 'Flash Fire', 'Flower Gift',
@@ -41454,7 +41511,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    );
  
    const attackerIgnoresAbility = attacker.hasAbility('Mold Breaker', 'Teravolt', 'Turboblaze');
-@@ -238,13 +240,14 @@ export function calculateSMSSSV(
+@@ -238,13 +241,14 @@ export function calculateSMSSSV(
    let type = move.type;
    if (move.originalName === 'Weather Ball') {
      const holdingUmbrella = attacker.hasItem('Utility Umbrella');
@@ -41471,7 +41528,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
      desc.moveType = type;
    } else if (move.named('Judgment') && attacker.item && attacker.item.includes('Plate')) {
      type = getItemBoostType(attacker.item)!;
-@@ -287,29 +290,31 @@ export function calculateSMSSSV(
+@@ -287,29 +291,31 @@ export function calculateSMSSSV(
    } else if (move.originalName === 'Revelation Dance') {
      if (attacker.teraType) {
        type = attacker.teraType;
@@ -41514,7 +41571,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
        type = 'Rock';
      } else if (attacker.name.includes('Ogerpon-Hearthflame')) {
        type = 'Fire';
-@@ -327,6 +332,10 @@ export function calculateSMSSSV(
+@@ -327,6 +333,10 @@ export function calculateSMSSSV(
      field.defenderSide.isAuroraVeil = false;
    }
  
@@ -41525,7 +41582,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    let hasAteAbilityTypeChange = false;
    let isAerilate = false;
    let isPixilate = false;
-@@ -334,6 +343,7 @@ export function calculateSMSSSV(
+@@ -334,6 +344,7 @@ export function calculateSMSSSV(
    let isGalvanize = false;
    let isLiquidVoice = false;
    let isNormalize = false;
@@ -41533,7 +41590,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    const noTypeChange = move.named(
      'Revelation Dance',
      'Judgment',
-@@ -360,8 +370,10 @@ export function calculateSMSSSV(
+@@ -360,8 +371,10 @@ export function calculateSMSSSV(
        type = 'Ice';
      } else if ((isNormalize = attacker.hasAbility('Normalize'))) { // Boosts any type
        type = 'Normal';
@@ -41545,7 +41602,16 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
        desc.attackerAbility = attacker.ability;
        hasAteAbilityTypeChange = true;
      } else if (isLiquidVoice) {
-@@ -477,7 +489,7 @@ export function calculateSMSSSV(
+@@ -433,7 +446,7 @@ export function calculateSMSSSV(
+         (!(defender.hasStatus('slp') || defender.hasAbility('Comatose')))) ||
+       (move.named('Steel Roller') && !field.terrain) ||
+       (move.named('Poltergeist') &&
+-        (!defender.item || (isQPActive(defender, field) && defender.hasItem('Booster Energy'))))
++        (!defender.item || isBoosterEnergySpent(defender, field)))
+   ) {
+     return result;
+   }
+@@ -477,7 +490,7 @@ export function calculateSMSSSV(
          defender.hasAbility('Lightning Rod', 'Motor Drive', 'Volt Absorb')) ||
        (move.hasType('Ground') &&
          !field.isGravity && !move.named('Thousand Arrows') &&
@@ -41554,7 +41620,25 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
        (move.flags.bullet && defender.hasAbility('Bulletproof')) ||
        (move.flags.sound && !move.named('Clangorous Soul') && defender.hasAbility('Soundproof')) ||
        (move.priority > 0 && defender.hasAbility('Queenly Majesty', 'Dazzling', 'Armor Tail')) ||
-@@ -567,8 +579,10 @@ export function calculateSMSSSV(
+@@ -531,8 +544,15 @@ export function calculateSMSSSV(
+     return result;
+   }
+ 
+-  if (move.named('Nature\'s Madness')) {
+-    const lostHP = field.defenderSide.isProtected ? 0 : Math.floor(defender.curHP() / 2);
++  if (move.named('Endeavor')) {
++    result.damage = field.defenderSide.isProtected
++      ? 0
++      : Math.max(0, defender.curHP() - attacker.curHP());
++    return result;
++  }
++
++  if (move.named('Nature\'s Madness', 'Super Fang', 'Ruination')) {
++    const lostHP = field.defenderSide.isProtected ? 0 : Math.max(1, Math.floor(defender.curHP() / 2));
+     result.damage = lostHP;
+     return result;
+   }
+@@ -567,8 +587,10 @@ export function calculateSMSSSV(
      defender,
      move,
      field,
@@ -41567,7 +41651,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    );
    if (basePower === 0) {
      return result;
-@@ -598,7 +612,8 @@ export function calculateSMSSSV(
+@@ -598,7 +620,8 @@ export function calculateSMSSSV(
      move,
      field,
      desc,
@@ -41577,7 +41661,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    );
  
    // FIXME: this is incorrect, should be move.flags.heal, not move.drain
-@@ -642,7 +657,9 @@ export function calculateSMSSSV(
+@@ -642,7 +665,9 @@ export function calculateSMSSSV(
  
    let protect = false;
    if (field.defenderSide.isProtected &&
@@ -41588,7 +41672,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
      protect = true;
      desc.isProtected = true;
    }
-@@ -661,7 +678,7 @@ export function calculateSMSSSV(
+@@ -661,7 +686,7 @@ export function calculateSMSSSV(
      desc.attackerAbility = attacker.ability;
    }
  
@@ -41597,7 +41681,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    for (let i = 0; i < 16; i++) {
      damage[i] =
        getFinalDamage(baseDamage, i, typeEffectiveness, applyBurn, stabMod, finalMod, protect);
-@@ -681,6 +698,7 @@ export function calculateSMSSSV(
+@@ -681,6 +706,7 @@ export function calculateSMSSSV(
        numAttacks = move.hits;
      }
      let usedItems = [false, false];
@@ -41605,7 +41689,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
      const damageMatrix = [damage];
      for (let times = 1; times < numAttacks; times++) {
        usedItems = checkMultihitBoost(gen, attacker, defender, move,
-@@ -692,7 +710,9 @@ export function calculateSMSSSV(
+@@ -692,7 +718,9 @@ export function calculateSMSSSV(
        // Check if lost -ate ability. Typing stays the same, only boost is lost
        // Cannot be regained during multihit move and no Normal moves with stat drawbacks
        hasAteAbilityTypeChange = hasAteAbilityTypeChange &&
@@ -41616,7 +41700,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
  
        if (move.timesUsed! > 1) {
          // Adaptability does not change between hits of a multihit, only between turns
-@@ -711,7 +731,8 @@ export function calculateSMSSSV(
+@@ -711,7 +739,8 @@ export function calculateSMSSSV(
          field,
          hasAteAbilityTypeChange,
          desc,
@@ -41626,7 +41710,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
        );
        const newBaseDamage = calculateBaseDamageSMSSSV(
          gen,
-@@ -723,7 +744,8 @@ export function calculateSMSSSV(
+@@ -723,7 +752,8 @@ export function calculateSMSSSV(
          move,
          field,
          desc,
@@ -41636,7 +41720,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
        );
        const newFinalMods = calculateFinalModsSMSSSV(
          gen,
-@@ -738,7 +760,7 @@ export function calculateSMSSSV(
+@@ -738,7 +768,7 @@ export function calculateSMSSSV(
        );
        const newFinalMod = chainMods(newFinalMods, 41, 131072);
  
@@ -41645,7 +41729,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
        for (let i = 0; i < 16; i++) {
          const newFinalDamage = getFinalDamage(
            newBaseDamage,
-@@ -752,8 +774,12 @@ export function calculateSMSSSV(
+@@ -752,8 +782,12 @@ export function calculateSMSSSV(
          damageArray[i] = newFinalDamage;
        }
        damageMatrix[times] = damageArray;
@@ -41658,7 +41742,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
      desc.defenseBoost = origDefBoost;
      desc.attackBoost = origAtkBoost;
    }
-@@ -773,6 +799,7 @@ export function calculateBasePowerSMSSSV(
+@@ -773,6 +807,7 @@ export function calculateBasePowerSMSSSV(
    hasAteAbilityTypeChange: boolean,
    desc: RawDesc,
    hit = 1,
@@ -41666,7 +41750,16 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
  ) {
    const turnOrder = attacker.stats.spe > defender.stats.spe ? 'first' : 'last';
  
-@@ -858,9 +885,11 @@ export function calculateBasePowerSMSSSV(
+@@ -841,7 +876,7 @@ export function calculateBasePowerSMSSSV(
+   case 'Acrobatics':
+     basePower = move.bp * (attacker.hasItem('Flying Gem') ||
+         (!attacker.item ||
+-          (isQPActive(attacker, field) && attacker.hasItem('Booster Energy'))) ? 2 : 1);
++          isBoosterEnergySpent(attacker, field)) ? 2 : 1);
+     desc.moveBP = basePower;
+     break;
+   case 'Assurance':
+@@ -858,9 +893,11 @@ export function calculateBasePowerSMSSSV(
      desc.moveBP = basePower;
      break;
    case 'Weather Ball':
@@ -41680,7 +41773,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
      desc.moveBP = basePower;
      break;
    case 'Terrain Pulse':
-@@ -945,20 +974,20 @@ export function calculateBasePowerSMSSSV(
+@@ -945,20 +982,20 @@ export function calculateBasePowerSMSSSV(
        desc.moveName = 'Tri Attack';
      }
      break;
@@ -41713,7 +41806,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    case 'Crush Grip':
    case 'Wring Out':
      basePower = 100 * Math.floor((defender.curHP() * 4096) / defender.maxHP());
-@@ -977,18 +1006,22 @@ export function calculateBasePowerSMSSSV(
+@@ -977,18 +1014,22 @@ export function calculateBasePowerSMSSSV(
    default:
      basePower = move.bp;
    }
@@ -41745,7 +41838,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    const bpMods = calculateBPModsSMSSSV(
      gen,
      attacker,
-@@ -1014,6 +1047,7 @@ export function calculateBasePowerSMSSSV(
+@@ -1014,6 +1055,7 @@ export function calculateBasePowerSMSSSV(
      basePower = 60;
      desc.moveBP = 60;
    }
@@ -41753,7 +41846,26 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    return basePower;
  }
  
-@@ -1163,6 +1197,11 @@ export function calculateBPModsSMSSSV(
+@@ -1058,7 +1100,8 @@ export function calculateBPModsSMSSSV(
+   if (!resistedKnockOffDamage && defenderItem) {
+     const item = gen.items.get(toID(defenderItem))!;
+     resistedKnockOffDamage = !!(item.megaStone &&
+-      (item.megaStone[defender.name] || Object.values(item.megaStone).includes(defender.name)));
++      (item.megaStone[defender.species.baseSpecies || defender.name] ||
++        Object.values(item.megaStone).includes(defender.name)));
+   }
+ 
+   // Resist knock off damage if your item was already knocked off
+@@ -1085,7 +1128,7 @@ export function calculateBPModsSMSSSV(
+   ) {
+     bpMods.push(6144);
+     desc.moveBP = basePower * 1.5;
+-  } else if (move.named('Solar Beam', 'Solar Blade') &&
++  } else if (move.named('Solar Beam', 'Solar Blade') && !attacker.hasAbility('Mega Sol') &&
+       field.hasWeather('Rain', 'Heavy Rain', 'Sand', 'Hail', 'Snow')) {
+     bpMods.push(2048);
+     desc.moveBP = basePower / 2;
+@@ -1163,6 +1206,11 @@ export function calculateBPModsSMSSSV(
      desc.attackerAbility = attacker.ability;
    }
  
@@ -41765,7 +41877,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    const aura = `${move.type} Aura`;
    const isAttackerAura = attacker.hasAbility(aura);
    const isDefenderAura = defender.hasAbility(aura);
-@@ -1191,7 +1230,7 @@ export function calculateBPModsSMSSSV(
+@@ -1191,7 +1239,7 @@ export function calculateBPModsSMSSSV(
      (attacker.hasAbility('Sand Force') &&
        field.hasWeather('Sand') && move.hasType('Rock', 'Ground', 'Steel')) ||
      (attacker.hasAbility('Analytic') &&
@@ -41774,7 +41886,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
      (attacker.hasAbility('Tough Claws') && move.flags.contact) ||
      (attacker.hasAbility('Punk Rock') && move.flags.sound)
    ) {
-@@ -1300,11 +1339,12 @@ export function calculateAttackSMSSSV(
+@@ -1300,11 +1348,12 @@ export function calculateAttackSMSSSV(
  ) {
    let attack: number;
    const attackSource = move.named('Foul Play') ? defender : attacker;
@@ -41790,7 +41902,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    desc.attackEVs =
      move.named('Foul Play')
        ? getStatDescriptionText(
-@@ -1390,7 +1430,8 @@ export function calculateAtModsSMSSSV(
+@@ -1390,7 +1439,8 @@ export function calculateAtModsSMSSSV(
    } else if (
      (attacker.hasAbility('Steelworker') && move.hasType('Steel')) ||
      (attacker.hasAbility('Dragon\'s Maw') && move.hasType('Dragon')) ||
@@ -41800,7 +41912,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    ) {
      atMods.push(6144);
      desc.attackerAbility = attacker.ability;
-@@ -1506,7 +1547,8 @@ export function calculateDefenseSMSSSV(
+@@ -1506,7 +1556,8 @@ export function calculateDefenseSMSSSV(
  ) {
    let defense: number;
    const hitsPhysical = move.overrideDefensiveStat === 'def' || move.category === 'Physical';
@@ -41810,7 +41922,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    desc.defenseEVs = getStatDescriptionText(
      gen, defender, defenseStat, field.defenderSide.isPowerTrick, field.isWonderRoom
    );
-@@ -1555,10 +1597,10 @@ export function calculateDfModsSMSSSV(
+@@ -1555,10 +1606,10 @@ export function calculateDfModsSMSSSV(
    gen: Generation,
    attacker: Pokemon,
    defender: Pokemon,
@@ -41823,7 +41935,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    hitsPhysical = false
  ) {
    const dfMods = [];
-@@ -1635,7 +1677,7 @@ export function calculateDfModsSMSSSV(
+@@ -1635,7 +1686,7 @@ export function calculateDfModsSMSSSV(
  }
  
  function calculateBaseDamageSMSSSV(
@@ -41832,7 +41944,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    attacker: Pokemon,
    defender: Pokemon,
    basePower: number,
-@@ -1645,8 +1687,13 @@ function calculateBaseDamageSMSSSV(
+@@ -1645,8 +1696,13 @@ function calculateBaseDamageSMSSSV(
    field: Field,
    desc: RawDesc,
    isCritical = false,
@@ -41847,7 +41959,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    const isSpread = field.gameType !== 'Singles' &&
       ['allAdjacent', 'allAdjacentFoes'].includes(move.target);
    if (isSpread) {
-@@ -1657,24 +1704,27 @@ function calculateBaseDamageSMSSSV(
+@@ -1657,24 +1713,27 @@ function calculateBaseDamageSMSSSV(
      baseDamage = pokeRound(OF32(baseDamage * 1024) / 4096);
    }
  
@@ -41882,7 +41994,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
      }
    }
  
-@@ -1687,7 +1737,7 @@ function calculateBaseDamageSMSSSV(
+@@ -1687,7 +1746,7 @@ function calculateBaseDamageSMSSSV(
  }
  
  export function calculateFinalModsSMSSSV(
@@ -41891,7 +42003,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
    attacker: Pokemon,
    defender: Pokemon,
    move: Move,
-@@ -1742,7 +1792,8 @@ export function calculateFinalModsSMSSSV(
+@@ -1742,7 +1801,8 @@ export function calculateFinalModsSMSSSV(
      desc.defenderAbility = defender.ability;
    }
  
@@ -41902,7 +42014,7 @@ index 3b6a67601a4b88c5824a7b4bf2cfd43406fdd6ff..b2b5b87e01a3b267c93cfcadb2a2263c
      desc.defenderAbility = defender.ability;
    } else if (
 diff --git a/src/mechanics/util.ts b/src/mechanics/util.ts
-index 17043a6c22406285b88c5dae6a8f178e8859cefa..96ecad30504c75bf5ab5bcccf448f2b1900523bd 100644
+index 17043a6..d514d6b 100644
 --- a/src/mechanics/util.ts
 +++ b/src/mechanics/util.ts
 @@ -30,12 +30,12 @@ const EV_ITEMS = [
@@ -42034,7 +42146,7 @@ index 17043a6c22406285b88c5dae6a8f178e8859cefa..96ecad30504c75bf5ab5bcccf448f2b1
  }
  
  // NOTE: We only need to handle guaranteed, damage-relevant boosts here for multi-hit accuracy
-@@ -529,9 +552,9 @@ export function isQPActive(
+@@ -529,13 +552,28 @@ export function isQPActive(
  
    return (
      (pokemon.hasAbility('Protosynthesis') &&
@@ -42046,6 +42158,25 @@ index 17043a6c22406285b88c5dae6a8f178e8859cefa..96ecad30504c75bf5ab5bcccf448f2b1
      (pokemon.boostedStat !== 'auto')
    );
  }
+ 
++/**
++ * Booster Energy is only used up when neither the sun (Protosynthesis) nor Electric Terrain
++ * (Quark Drive) is there to activate the holder's Ability for free.
++ */
++export function isBoosterEnergySpent(pokemon: Pokemon, field: Field) {
++  if (!pokemon.hasItem('Booster Energy') || !isQPActive(pokemon, field)) {
++    return false;
++  }
++
++  return !(
++    (pokemon.hasAbility('Protosynthesis') && (field.weather || '').includes('Sun')) ||
++    (pokemon.hasAbility('Quark Drive') && field.terrain === 'Electric')
++  );
++}
++
+ export function getFinalDamage(
+   baseAmount: number,
+   i: number,
 diff --git a/src/move.ts b/src/move.ts
 index bc3f9a24f4e285299a18200b58ff0c33cde28145..bf290d55af910294cf14a8ff5df6d1eedc5e2edf 100644
 --- a/src/move.ts
