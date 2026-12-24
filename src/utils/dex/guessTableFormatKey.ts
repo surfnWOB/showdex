@@ -1,4 +1,5 @@
 import { nonEmptyObject } from '@showdex/utils/core';
+import { detectChampionsNatDexFormat } from './detectChampionsNatDexFormat';
 import { detectGenFromFormat } from './detectGenFromFormat';
 
 /**
@@ -62,7 +63,16 @@ export const guessTableFormatKey = (
     return null;
   }
 
-  // Champions (incl. NatDex Champions) species -- e.g. the Mega formes -- live in their own 'champions'
+  // Champions NatDex has its own table since most of its Pokemon, moves & items are illegal in the 'champions' one
+  if (detectChampionsNatDexFormat(format)) {
+    const key = 'natdexchampions' as Showdown.BattleTeambuilderTableFormat;
+
+    if (key in BattleTeambuilderTable) {
+      return key;
+    }
+  }
+
+  // Champions species -- e.g. the Mega formes -- live in their own 'champions'
   // teambuilder table (built by the client w/ genStr 'champions'), so the forme dropdown must source from it
   if (format.includes('champions')) {
     const key = 'champions' as Showdown.BattleTeambuilderTableFormat;

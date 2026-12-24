@@ -1,6 +1,7 @@
 import { env, nonEmptyObject } from '@showdex/utils/core';
-import { parseBattleFormat } from './parseBattleFormat';
+import { detectChampionsNatDexFormat } from './detectChampionsNatDexFormat';
 import { getGenfulFormat } from './getGenfulFormat';
+import { parseBattleFormat } from './parseBattleFormat';
 
 /**
  * Attempts to figure out the default level of Pokemon for the given `format`.
@@ -43,7 +44,8 @@ export const determineDefaultLevel = (
     return env.int('calcdex-pokemon-default-vgc-level');
   }
 
-  if (formatBase.includes('champions')) {
+  // unlike most other Champions formats, the Champions NatDex ladder isn't adjusted to 50 (its draft format is, though)
+  if (formatBase.includes('champions') && (!detectChampionsNatDexFormat(format) || formatBase.includes('draft'))) {
     return env.int('calcdex-pokemon-default-vgc-level'); // 50
   }
 

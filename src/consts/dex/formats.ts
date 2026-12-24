@@ -72,6 +72,7 @@ export const FormatLabels: Record<string, string> = {
   championsbss: 'Champions BSS',
   championsvgc2026: 'Champions VGC 2026',
   championsdraft: 'Champions Draft',
+  championsnationaldex: 'Champions NatDex',
   championsnatdexdraft: 'Champions NatDex Draft',
   championscustomgame: 'Champions Customs',
   championsdoublescustomgame: 'Champions Doubles Customs',

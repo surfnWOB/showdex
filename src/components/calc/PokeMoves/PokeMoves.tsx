@@ -29,7 +29,12 @@ import { type CalcdexMoveOverride, type CalcdexPokemon } from '@showdex/interfac
 import { useColorScheme, useColorTheme, useGlassyTerrain } from '@showdex/redux/store';
 import { detectToggledMove } from '@showdex/utils/battle';
 import { calcMoveHitBasePowers, getMoveOverrideDefaults, hasMoveOverrides } from '@showdex/utils/calc';
-import { getDexForFormat, getMegaFormeForItem, hasMegaForme } from '@showdex/utils/dex';
+import {
+  detectZMoveFormat,
+  getDexForFormat,
+  getMegaFormeForItem,
+  hasMegaForme,
+} from '@showdex/utils/dex';
 import {
   clamp,
   formatId,
@@ -135,7 +140,7 @@ export const PokeMoves = ({
     || (settings?.lockUsedTera && player?.usedTera && battleActive);
 
   const showZToggle = !!pokemon?.speciesForme
-    && (gen === 7 || nationalDexFormat);
+    && detectZMoveFormat(format);
 
   const showMaxToggle = !!pokemon?.speciesForme
     && !rules?.dynamax
