@@ -8,6 +8,7 @@ import {
   type ItemName,
   type MoveName,
   type StatID,
+  type StatusName,
   type Terrain,
   type Weather,
 } from '@smogon/calc';
@@ -31,6 +32,7 @@ interface Fighter {
   ability: string;
   item?: string;
   boostedStat?: Exclude<StatID, 'hp'>;
+  status?: StatusName;
 }
 
 interface Receipt {
@@ -118,12 +120,59 @@ const receipts: Receipt[] = [
     weather: 'Rain',
     rolls: [202, 204, 207, 208, 211, 214, 216, 219, 220, 223, 226, 228, 231, 232, 235, 238],
   },
+  {
+    rule: 'Mega Sol ignores the Defense that snow gives Ice types',
+    attacker: { species: 'Meganium-Mega', ability: 'Mega Sol' },
+    defender: { species: 'Abomasnow', ability: 'Snow Warning' },
+    move: 'Body Slam',
+    weather: 'Snow',
+    rolls: [73, 73, 74, 75, 76, 77, 78, 79, 79, 80, 81, 82, 83, 84, 85, 86],
+  },
+  {
+    rule: 'Mega Sol ignores the Sp. Def that sand gives Rock types',
+    attacker: { species: 'Meganium-Mega', ability: 'Mega Sol' },
+    defender: { species: 'Tyranitar', ability: 'Sand Stream' },
+    move: 'Energy Ball',
+    weather: 'Sand',
+    rolls: [266, 270, 272, 276, 278, 282, 284, 288, 290, 294, 296, 300, 302, 306, 308, 314],
+  },
+  {
+    rule: 'Toxic Boost doubles Facade while badly poisoned',
+    attacker: { species: 'Zangoose', ability: 'Toxic Boost', status: 'tox' },
+    defender: { species: 'Iron Treads', ability: 'Quark Drive' },
+    move: 'Facade',
+    rolls: [144, 147, 148, 150, 151, 153, 155, 156, 159, 160, 162, 163, 165, 167, 168, 171],
+  },
+  {
+    rule: 'Toxic Boost doubles Knock Off while poisoned',
+    attacker: { species: 'Zangoose', ability: 'Toxic Boost', status: 'psn' },
+    defender: { species: 'Garchomp', ability: 'Rough Skin' },
+    move: 'Knock Off',
+    rolls: [110, 111, 113, 114, 115, 117, 118, 119, 120, 122, 123, 124, 126, 127, 128, 130],
+  },
+  {
+    rule: 'Flower Gift raises the Attack of Cherrim in its Sunshine forme',
+    attacker: { species: 'Cherrim-Sunshine', ability: 'Flower Gift' },
+    defender: { species: 'Garchomp', ability: 'Rough Skin' },
+    move: 'Body Slam',
+    weather: 'Sun',
+    rolls: [63, 64, 65, 66, 66, 67, 68, 69, 69, 70, 71, 72, 72, 73, 74, 75],
+  },
+  {
+    rule: 'Flower Gift raises the Sp. Def of Cherrim in its Sunshine forme',
+    attacker: { species: 'Garchomp', ability: 'Rough Skin' },
+    defender: { species: 'Cherrim-Sunshine', ability: 'Flower Gift' },
+    move: 'Flamethrower',
+    weather: 'Sun',
+    rolls: [134, 134, 136, 138, 140, 142, 142, 144, 146, 148, 150, 150, 152, 154, 156, 158],
+  },
 ];
 
 const createPokemon = (fighter: Fighter) => new Pokemon(gen, fighter.species, {
   ability: fighter.ability as AbilityName,
   item: fighter.item as ItemName,
   boostedStat: fighter.boostedStat,
+  status: fighter.status,
 });
 
 describe('Champions NatDex damage', () => {
@@ -134,9 +183,19 @@ describe('Champions NatDex damage', () => {
       createPokemon(defender),
       new Move(gen, move),
       new Field({ weather, terrain }),
+      { champions: true },
     );
 
     expect(result.damage).toEqual(rolls);
+  });
+
+  // from a gen9nationaldex turn, as above
+  it('Toxic Boost stays at 1.5x outside of Champions', () => {
+    const attacker = createPokemon({ species: 'Zangoose', ability: 'Toxic Boost', status: 'tox' });
+    const defender = createPokemon({ species: 'Iron Treads', ability: 'Quark Drive' });
+
+    expect(calculate(gen, attacker, defender, new Move(gen, 'Facade'), new Field()).damage)
+      .toEqual([109, 110, 111, 113, 114, 115, 117, 118, 119, 120, 122, 123, 124, 126, 127, 129]);
   });
 
   // 357 max HP; the server rounds 178.5 down

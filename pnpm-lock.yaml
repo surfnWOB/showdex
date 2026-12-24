@@ -10,7 +10,7 @@ overrides:
 
 patchedDependencies:
   '@smogon/calc@0.11.0':
-    hash: 54c68babe32d6a0729e595cbfec6b3449c59035d4ac57f4be44e402988beecb1
+    hash: 4e10272d128a2a7952e27e797630ef492bca3ffdcda1224ee246521fa1388149
     path: patches/@smogon__calc@0.11.0.patch
   react-select@5.10.2:
     hash: b14e475136570b990ec7cc0641bb319ead87d9d1bf4fb127e28746c39066844e
@@ -64,7 +64,7 @@ importers:
         version: 2.11.2(react-redux@9.2.0(@types/react@19.2.14)(react@19.2.4)(redux@5.0.1))(react@19.2.4)
       '@smogon/calc':
         specifier: ^0.11.0
-        version: 0.11.0(patch_hash=54c68babe32d6a0729e595cbfec6b3449c59035d4ac57f4be44e402988beecb1)
+        version: 0.11.0(patch_hash=4e10272d128a2a7952e27e797630ef492bca3ffdcda1224ee246521fa1388149)
       '@tippyjs/react':
         specifier: ^4.2.6
         version: 4.2.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -5403,7 +5403,7 @@ snapshots:
 
   '@rtsao/scc@1.1.0': {}
 
-  '@smogon/calc@0.11.0(patch_hash=54c68babe32d6a0729e595cbfec6b3449c59035d4ac57f4be44e402988beecb1)':
+  '@smogon/calc@0.11.0(patch_hash=4e10272d128a2a7952e27e797630ef492bca3ffdcda1224ee246521fa1388149)':
     dependencies:
       '@types/node': 18.19.130
 

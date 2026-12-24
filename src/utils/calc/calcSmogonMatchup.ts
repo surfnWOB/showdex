@@ -196,6 +196,8 @@ export const calcSmogonMatchup = (
       || (operatingMode === 'standalone' && !settings?.honkdex?.includeHazardsDamage),
     excludeEotDamage: (operatingMode === 'battle' && !settings?.calcdex?.includeEotDamage)
       || (operatingMode === 'standalone' && !settings?.honkdex?.includeEotDamage),
+    // surfnWOB (keep-ours on upstream merges): calculated as Gen 9, but w/ the Champions values (e.g., Toxic Boost)
+    champions: format.includes('champions'),
   };
 
   const smogonField = createSmogonField(format, gameType, field, player, opponent, allPlayers);
