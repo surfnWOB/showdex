@@ -31,39 +31,64 @@ export const tRef: Record<'value', TFunction> = {
 
 const l = logger('@showdex/utils/app/loadI18nextLocales()');
 
-// surfnWOB (keep-ours on upstream rebase): a transient non-2xx on one bundle (e.g., a deploy-window
-// 502 on i18n.en.json) used to silently shrink `supportedLngs`, hard-locking English browsers to
-// French via the LanguageDetector's localStorage cache. Retry each bundle fetch before giving up.
-const BUNDLE_FETCH_ATTEMPTS = 3;
-const BUNDLE_FETCH_RETRY_DELAY_MS = 1000;
+/**
+ * How many times to try downloading a single locale bundle before giving up on it.
+ *
+ * @since 1.4.2
+ */
+const MaxLocaleFetchAttempts = 3;
 
+/**
+ * How long to wait between locale bundle download attempts, in milliseconds.
+ *
+ * * Multiplied by the attempt number, e.g., 250ms, then 500ms.
+ *
+ * @since 1.4.2
+ */
+const LocaleFetchRetryDelay = 250;
+
+/**
+ * Downloads a single locale bundle, retrying a couple times before giving up.
+ *
+ * * On Chrome, `runtimeFetch()` has to hop through the extension's (non-persistent!) background service
+ *   worker to read `i18n.<locale>.json`, since locale bundles aren't `web_accessible_resources`.
+ * * That hop is exactly the kind of thing that can whiff once on a cold start -- & whiffing once used to
+ *   cost the user every single translated string in the app, so it's worth asking twice.
+ *
+ * @since 1.4.2
+ */
 const fetchLocaleBundle = async (
   url: string,
 ): Promise<Record<string, unknown>> => {
-  for (let attempt = 0; attempt < BUNDLE_FETCH_ATTEMPTS; attempt++) {
-    if (attempt) {
-      await new Promise((resolve) => { setTimeout(resolve, BUNDLE_FETCH_RETRY_DELAY_MS * attempt); });
-    }
+  let lastError: Error = null;
 
+  for (let attempt = 1; attempt <= MaxLocaleFetchAttempts; attempt++) {
     try {
       const response = await runtimeFetch<Record<string, unknown>>(url);
 
       if (!response.ok) {
-        continue;
+        throw new Error(`HTTP ${response.status || '???'}`);
       }
 
       const data = response.json();
 
-      if (nonEmptyObject(data.common?.['--meta'])) {
-        return data;
+      if (!nonEmptyObject(data)) {
+        throw new Error('couldn\'t parse the downloaded bundle as JSON');
       }
-    } catch {
-      // e.g., the fetch itself threw mid-deploy; retry (a rejection here previously killed the
-      // entire loader, booting Showdex with no i18n at all)
+
+      return data;
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error(String(error));
+
+      if (attempt < MaxLocaleFetchAttempts) {
+        await new Promise<void>((resolve) => {
+          setTimeout(resolve, LocaleFetchRetryDelay * attempt);
+        });
+      }
     }
   }
 
-  return null;
+  throw lastError;
 };
 
 /**
@@ -106,9 +131,26 @@ export const loadI18nextLocales = async (
     }
 
     const url = getResourceUrl(`i18n.${locale}${ext ? `.${ext}` : ''}`);
-    const data = await fetchLocaleBundle(url);
 
-    if (!data) {
+    // note (2026/08/29): a locale bundle failing to download used to take the *entire* i18n init w/ it --
+    // runtimeFetch() could reject (or hand back an unparsable body, making json() null, whose `.common`
+    // access threw a TypeError), which propagated out of here & aborted BootdexAdapter's __init(), so
+    // i18n never initialized & every t() w/out an English default rendered its raw key in the UI.
+    // isolating each bundle means one bad download costs you that locale, not all of Showdex's strings
+    let data: Record<string, unknown>;
+
+    try {
+      data = await fetchLocaleBundle(url);
+    } catch (error) {
+      l.warn(
+        'couldn\'t download the', locale, 'locale cuz of', error,
+        '\n', 'url', url,
+      );
+
+      continue;
+    }
+
+    if (!nonEmptyObject(data?.common?.['--meta'])) {
       l.debug(
         'downloaded absolutely nothing for the', locale, 'locale!',
         '\n', 'url', url,

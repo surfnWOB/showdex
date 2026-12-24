@@ -103,8 +103,13 @@ export class CalcdexPreactBattle extends Battle {
       return;
     }
 
+    // note: 'showdown' is the *Auto* openAs (i.e., "match Showdown's layout"), so it's the one that should defer
+    // to hasSinglePanel() -- the guard has to exclude 'panel' (an explicit "always a panel tab"), not 'showdown'.
+    // excluding 'showdown' inverted both: Auto never consulted hasSinglePanel() (so it always opened as a panel
+    // tab, even in single-panel mode) & an explicit 'panel' *did* (so it could open as an overlay against the
+    // user's wishes). only 'overlay' behaved. see calcdex.openAs.options.showdown.tooltip for the contract.
     this.calcdexAsOverlay = this.calcdexSettings?.openAs === 'overlay'
-      || (this.calcdexSettings?.openAs !== 'showdown' && hasSinglePanel());
+      || (this.calcdexSettings?.openAs !== 'panel' && hasSinglePanel());
 
     if (this.calcdexAsOverlay) {
       this.calcdexReactRef = preact.createRef<HTMLDivElement>();
@@ -170,28 +175,55 @@ export class CalcdexPreactBattle extends Battle {
   /**
    * Unmounts & clears any references to DOM elements associated w/ rendering this battle's Calcdex.
    *
-   * @since 1.3.0
+   * * Safe to call whenever the *view* goes away (e.g., a panel unmount), which the preact host does
+   *   constantly -- unlike `destroyCalcdexDom()`, this leaves the `calcdexReactRenderer` intact so the
+   *   Calcdex can rebuild its React root on the next render.
+   *
+   * @since 1.4.2
    */
-  public destroyCalcdexDom() {
+  public unmountCalcdexDom() {
     if (!detectPreactHost(window)) {
       return;
     }
 
     l.debug(
-      'destroyCalcdexDom()', 'for the CalcdexPreactBattle', this.id,
+      'unmountCalcdexDom()', 'for the CalcdexPreactBattle', this.id,
       '\n', 'calcdexReactRoot', this.calcdexReactRoot,
       '\n', 'calcdexReactRef', this.calcdexReactRef,
       '\n', 'calcdexReactRenderer', '(typeof)', wtf(this.calcdexReactRenderer),
     );
 
-    if (typeof this.calcdexReactRoot?.unmount !== 'function') {
-      return;
+    if (typeof this.calcdexReactRoot?.unmount === 'function') {
+      this.calcdexReactRoot.unmount();
     }
 
-    this.calcdexReactRoot.unmount();
     this.calcdexReactRoot = null;
     this.calcdexReactRef = { current: null };
+  }
+
+  /**
+   * Unmounts the Calcdex DOM & clears its renderer when the underlying battle is actually being destroyed.
+   *
+   * @since 1.3.0
+   */
+  public destroyCalcdexDom() {
+    this.unmountCalcdexDom();
     this.calcdexReactRenderer = null;
+  }
+
+  /**
+   * Closes this battle's Calcdex without destroying the underlying battle.
+   *
+   * @since 1.4.2
+   */
+  public closeCalcdex() {
+    this.unmountCalcdexDom();
+    this.destroyCalcdexState(false);
+    this.calcdexDestroyed = !this.calcdexReactRoot && !this.calcdexStateInit;
+
+    if (this.calcdexDestroyed) {
+      this.calcdexReactRenderer = null;
+    }
   }
 
   /**
